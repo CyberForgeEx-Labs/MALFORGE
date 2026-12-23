@@ -38,7 +38,7 @@
 ### What is MALFORGE?
 
 MALFORGE provides:
-- **Production-Quality Code**: Well-documented, compilable C implementations of security-relevant Windows APIs.
+- **Compilable C implementations**: Standalone console samples that build with MSVC or MinGW-w64 (see `CMakeLists.txt`).
 - **Taxonomic Organization**: Structured by MITRE ATT&CK and MALAPI.io categorizations.
 - **Dual-Purpose Design**: Supports both offensive security research and defensive mechanism development.
 - **Educational Foundation**: Deep-dive technical documentation for learning Windows internals and security concepts.
@@ -108,18 +108,36 @@ cd MALFORGE
 
 ### Quick Start
 
-#### Option 2: MinGW Command Line
+Each sample is a standalone console program with its own `main()`. You can build
+the whole tree with CMake, or compile a single file by hand.
+
+#### Option 1: CMake (recommended)
 
 ```bash
-# Navigate to category
-cd <target_directory>
-
-# Compile with GCC
-Follow the each seperate documentation guidelines
-
-# Ex: Run (in isolated environment)
-ProcessHollowing.exe
+cmake -S . -B build -A x64          # Visual Studio generator
+cmake --build build --config Release --parallel
+# Binaries are written to build/bin
 ```
+
+Or with MinGW-w64:
+
+```bash
+cmake -S . -B build -G "MinGW Makefiles"
+cmake --build build --parallel
+```
+
+#### Option 2: Single file (MinGW or MSVC)
+
+```bash
+# Example: build one sample
+gcc "Enumeration/Process Enumeration/ProcessEnumeration.c" -o ProcessEnumeration.exe -lpsapi -lkernel32
+
+# Run only in an isolated environment
+.\ProcessEnumeration.exe
+```
+
+See the per-module README for the APIs each sample demonstrates and its system
+libraries.
 
 ### Repository Structure
 
