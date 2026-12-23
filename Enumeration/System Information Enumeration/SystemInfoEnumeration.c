@@ -73,7 +73,7 @@ void DemonstrateGetLogicalProcessorInformation() {
                         }
                     }
                     printf("Processor Core #%d\n", coreCount);
-                    printf("  Processor Mask: 0x%IX\n", ptr->ProcessorMask);
+                    printf("  Processor Mask: 0x%llX\n", (unsigned long long)ptr->ProcessorMask);
                     printf("  Flags: 0x%02X\n\n", ptr->ProcessorCore.Flags);
                     break;
                     
@@ -248,7 +248,7 @@ void DemonstrateGetNativeSystemInfo() {
     printf("  Minimum Application Address: 0x%p\n", sysInfo.lpMinimumApplicationAddress);
     printf("  Maximum Application Address: 0x%p\n\n", sysInfo.lpMaximumApplicationAddress);
     
-    printf("Active Processor Mask: 0x%IX\n", sysInfo.dwActiveProcessorMask);
+    printf("Active Processor Mask: 0x%llX\n", (unsigned long long)sysInfo.dwActiveProcessorMask);
 }
 
 // GetSystemDefaultLangID - System Default Language
