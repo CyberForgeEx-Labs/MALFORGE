@@ -93,10 +93,10 @@ void GetProcessMemoryStats(DWORD dwPID) {
     
     if (GetProcessMemoryInfo(hProcess, &pmc, sizeof(pmc))) {
         printf("Process ID: %lu\n", dwPID);
-        printf("Working Set Size: %lu KB\n", pmc.WorkingSetSize / 1024);
-        printf("Peak Working Set: %lu KB\n", pmc.PeakWorkingSetSize / 1024);
-        printf("Page File Usage: %lu KB\n", pmc.PagefileUsage / 1024);
-        printf("Peak Page File: %lu KB\n", pmc.PeakPagefileUsage / 1024);
+        printf("Working Set Size: %lu KB\n", (unsigned long)(pmc.WorkingSetSize / 1024));
+        printf("Peak Working Set: %lu KB\n", (unsigned long)(pmc.PeakWorkingSetSize / 1024));
+        printf("Page File Usage: %lu KB\n", (unsigned long)(pmc.PagefileUsage / 1024));
+        printf("Peak Page File: %lu KB\n", (unsigned long)(pmc.PeakPagefileUsage / 1024));
     } else {
         printf("GetProcessMemoryInfo failed\n");
     }
