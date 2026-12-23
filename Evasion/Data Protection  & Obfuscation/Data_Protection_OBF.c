@@ -1,5 +1,5 @@
 #include <windows.h>
-#include <dpapi.h>
+#include <wincrypt.h>
 #include <stdio.h>
 #include <string.h>
 
