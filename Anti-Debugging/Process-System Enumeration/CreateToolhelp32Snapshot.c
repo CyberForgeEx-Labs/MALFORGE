@@ -2,6 +2,7 @@
 #include <tlhelp32.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 // Common debugger and analysis tool process names
 const char* SUSPICIOUS_PROCESSES[] = {
