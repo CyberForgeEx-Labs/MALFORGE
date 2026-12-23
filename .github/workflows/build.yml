@@ -21,7 +21,9 @@ jobs:
       - name: Verify all samples were produced
         shell: pwsh
         run: |
-          $exes = Get-ChildItem -Path build -Recurse -Filter *.exe
+          # CMake probes create extra executables under build/, so only count
+          # the sample outputs in build/bin.
+          $exes = @(Get-ChildItem -Path build/bin -Recurse -Filter *.exe)
           Write-Host "Built executables: $($exes.Count)"
           if ($exes.Count -ne 57) {
             throw "Expected 57 executables, found $($exes.Count)"
