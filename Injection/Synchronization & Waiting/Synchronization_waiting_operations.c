@@ -1,11 +1,14 @@
 #include <windows.h>
 #include <stdio.h>
+#include <winternl.h>
 
 // Native API declarations
-typedef LONG NTSTATUS;
-
+#ifndef STATUS_SUCCESS
 #define STATUS_SUCCESS ((NTSTATUS)0x00000000L)
+#endif
+#ifndef STATUS_TIMEOUT
 #define STATUS_TIMEOUT ((NTSTATUS)0x00000102L)
+#endif
 
 #define NUM_EVENTS 3
 
