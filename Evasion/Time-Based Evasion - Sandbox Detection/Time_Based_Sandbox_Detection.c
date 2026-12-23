@@ -1,8 +1,8 @@
 #include <stdio.h>
-#include <winternl.h>  // For NTSTATUS and NtDelayExecution
-#include <mmsystem.h>  // For timeGetTime
-#include <winsock2.h>  // For select and Winsock
+#include <winsock2.h>  // Must precede windows.h
 #include <windows.h>
+#include <winternl.h>  // For NTSTATUS and NtDelayExecution
+#include <mmsystem.h>  // For timeGetTime (requires windows.h first)
 #include <iphlpapi.h> 
 #include <icmpapi.h> // For IcmpSendEcho
 
