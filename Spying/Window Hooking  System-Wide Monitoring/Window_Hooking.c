@@ -1,4 +1,6 @@
 #include <windows.h>
+#include <windowsx.h>
+#include <conio.h>
 #include <stdio.h>
 #include <psapi.h>
 #include <tlhelp32.h>
@@ -115,9 +117,8 @@ LRESULT CALLBACK GetMsgProc(int nCode, WPARAM wParam, LPARAM lParam) {
                          pMsg->wParam, LOWORD(pMsg->lParam));
             }
             else if (pMsg->message >= WM_MOUSEFIRST && pMsg->message <= WM_MOUSELAST) {
-                int x = GET_SC_WPARAM(pMsg->lParam);
-                int y = GET_SC_WPARAM
-                (pMsg->lParam);
+                int x = GET_X_LPARAM(pMsg->lParam);
+                int y = GET_Y_LPARAM(pMsg->lParam);
                 LogToFile("  [MOUSE] Position: (%d, %d)\n", x, y);
             }
         }
@@ -365,11 +366,15 @@ void LogToFile(const char* format, ...) {
     printf("[%s] ", timestamp);
     vprintf(format, args);
     
-    // Write to file if open
+    // Write to file if open. A va_list may be consumed only once, so each
+    // consumer gets its own copy. Avoid fflush() here: this runs inside hook
+    // callbacks and must return before LowLevelHooksTimeout.
     if (g_logFile) {
+        va_list fileArgs;
+        va_copy(fileArgs, args);
         fprintf(g_logFile, "[%s] ", timestamp);
-        vfprintf(g_logFile, format, args);
-        fflush(g_logFile);
+        vfprintf(g_logFile, format, fileArgs);
+        va_end(fileArgs);
     }
     
     va_end(args);
@@ -497,6 +502,15 @@ void RunMessageLoop() {
             break;
         }
         
+        // Stop when the user presses a key in this console window.
+        if (_kbhit()) {
+            int ch = _getch();
+            if (ch == '\r' || ch == '\n') {
+                printf("[+] Enter pressed - stopping monitoring...\n");
+                break;
+            }
+        }
+        
         // Process messages
         while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE)) {
             TranslateMessage(&msg);
@@ -529,10 +543,6 @@ int main()
     
     // Start message loop
     RunMessageLoop();
-    
-    // Alternative: Wait for Enter key (if message loop fails)
-    printf("[+] Press Enter to stop monitoring...\n");
-    getchar();
     
     // Cleanup
     RemoveHooks();
