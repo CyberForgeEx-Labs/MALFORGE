@@ -5,15 +5,23 @@
 BOOL CALLBACK LocaleEnumProc(LPSTR lpLocaleString) {
     static int count = 0;
     LCID lcid;
-    char countryName[128];
-    char languageName[128];
+    char countryName[128] = {0};
+    char languageName[128] = {0};
     
-    // Convert locale string to LCID
-    sscanf(lpLocaleString, "%x", &lcid);
+    // Convert locale string to LCID (sscanf %x requires unsigned int *).
+    unsigned int parsedLcid = 0;
+    if (sscanf(lpLocaleString, "%x", &parsedLcid) != 1) {
+        return TRUE;
+    }
+    lcid = (LCID)parsedLcid;
     
     // Get locale information
-    GetLocaleInfoA(lcid, LOCALE_SENGLANGUAGE, languageName, sizeof(languageName));
-    GetLocaleInfoA(lcid, LOCALE_SENGCOUNTRY, countryName, sizeof(countryName));
+    if (!GetLocaleInfoA(lcid, LOCALE_SENGLANGUAGE, languageName, sizeof(languageName))) {
+        strcpy(languageName, "?");
+    }
+    if (!GetLocaleInfoA(lcid, LOCALE_SENGCOUNTRY, countryName, sizeof(countryName))) {
+        strcpy(countryName, "?");
+    }
     
     printf("  [%2d] Locale: %s - %s (%s)\n", 
            ++count, languageName, countryName, lpLocaleString);
