@@ -44,13 +44,18 @@ void demo_GetKeyboardState(void) {
     int count = 0;
     bool lastStates[256] = {false};
     
+    // GetKeyboardState reads the calling thread's input state; make sure the
+    // thread has a message queue so key state is populated.
+    MSG msg;
+    PeekMessageA(&msg, NULL, WM_USER, WM_USER, PM_NOREMOVE);
+
     while (count++ < 100) { // Run for limited iterations
         if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) break;
         
-        // First, populate keyState with async states for demo purposes
-        // In a GUI app with message loop, GetKeyboardState would work directly
-        for (int i = 0; i < 256; i++) {
-            keyState[i] = (GetAsyncKeyState(i) & 0x8000) ? 0x80 : 0x00;
+        // GetKeyboardState reflects the state for the calling thread's queue.
+        if (!GetKeyboardState(keyState)) {
+            printf("[-] GetKeyboardState failed: %lu\n", GetLastError());
+            break;
         }
         
         bool somethingPressed = false;
@@ -219,8 +224,11 @@ int main(void) {
     printf("0. Exit\n\n");
     printf("[+] Choice: ");
     
-    int choice;
-    scanf("%d", &choice);
+    int choice = 0;
+    if (scanf("%d", &choice) != 1) {
+        printf("Invalid input\n");
+        return 1;
+    }
     
     switch (choice) {
         case 1: demo_GetAsyncKeyState(); break;
