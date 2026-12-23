@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 // Common sandbox/analysis environment indicators
 const char* SUSPICIOUS_COMPUTER_NAMES[] = {
