@@ -102,8 +102,9 @@ void EnumerateUrlCacheEntries() {
     }
     
     if (hFind == NULL) {
-        printf("[-] FindFirstUrlCacheEntryA failed (Error: %lu)\n", GetLastError());
-        if (GetLastError() == ERROR_NO_MORE_ITEMS) {
+        DWORD dwErr = GetLastError();
+        printf("[-] FindFirstUrlCacheEntryA failed (Error: %lu)\n", dwErr);
+        if (dwErr == ERROR_NO_MORE_ITEMS) {
             printf("[*] No cache entries found\n");
         }
         if (lpCacheEntry) free(lpCacheEntry);
@@ -138,7 +139,8 @@ void EnumerateUrlCacheEntries() {
         // Get next entry
         dwEntrySize = 0;
         if (!FindNextUrlCacheEntryA(hFind, NULL, &dwEntrySize)) {
-            if (GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
+            DWORD dwErr = GetLastError();
+            if (dwErr == ERROR_INSUFFICIENT_BUFFER) {
                 free(lpCacheEntry);
                 lpCacheEntry = (LPINTERNET_CACHE_ENTRY_INFOA)malloc(dwEntrySize);
                 if (lpCacheEntry == NULL) {
@@ -153,8 +155,8 @@ void EnumerateUrlCacheEntries() {
                     break;
                 }
             } else {
-                if (GetLastError() != ERROR_NO_MORE_ITEMS) {
-                    printf("[-] FindNextUrlCacheEntryA failed (Error: %lu)\n", GetLastError());
+                if (dwErr != ERROR_NO_MORE_ITEMS) {
+                    printf("[-] FindNextUrlCacheEntryA failed (Error: %lu)\n", dwErr);
                 }
                 break;
             }
@@ -184,7 +186,10 @@ int main(int argc, char* argv[])
     // Allow user to specify a module path, default to system32\kernel32.dll
     if (argc > 1) {
         //character convertion
-        MultiByteToWideChar(CP_ACP, 0, argv[1], -1, modulePath, MAX_PATH);
+        if (MultiByteToWideChar(CP_ACP, 0, argv[1], -1, modulePath, MAX_PATH) == 0) {
+            printf("[-] Failed to convert module path to UTF-16\n");
+            return 1;
+        }
     } else {
         // Use kernel32.dll as default
         GetSystemDirectoryW(modulePath, MAX_PATH);
