@@ -493,9 +493,17 @@ void Demo_VirtualAlloc2() {
 
     printf("[*] Attempting to load VirtualAlloc2 (Windows 10+ only)...\n");
 
+    // VirtualAlloc2 is exported by kernelbase.dll (kernel32 forwards only some
+    // APIs), so try both modules before falling back.
     HMODULE hKernel32 = GetModuleHandleA("kernel32.dll");
-    pVirtualAlloc2 VirtualAlloc2Func = 
-        (pVirtualAlloc2)GetProcAddress(hKernel32, "VirtualAlloc2");
+    HMODULE hKernelBase = GetModuleHandleA("kernelbase.dll");
+    pVirtualAlloc2 VirtualAlloc2Func = NULL;
+    if (hKernel32) {
+        VirtualAlloc2Func = (pVirtualAlloc2)GetProcAddress(hKernel32, "VirtualAlloc2");
+    }
+    if (!VirtualAlloc2Func && hKernelBase) {
+        VirtualAlloc2Func = (pVirtualAlloc2)GetProcAddress(hKernelBase, "VirtualAlloc2");
+    }
 
     if (VirtualAlloc2Func == NULL) {
         printf("[-] VirtualAlloc2 not available on this system\n");
