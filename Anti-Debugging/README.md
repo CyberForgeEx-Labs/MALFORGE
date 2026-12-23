@@ -20,7 +20,7 @@ This API provides a unified interface for detecting various anti-debugging and a
 ## Directory Structure
 
 ```
-Mal API/
+MALFORGE/
 ├── Behavioral Anti-Debug/          # Behavioral anomaly detection
 ├── Direct Debugger Detection/       # Direct debugger presence checks
 ├── Environment Fingerprinting VM Detection/  # VM/Sandbox detection
@@ -53,7 +53,7 @@ Implements anti-debugging techniques based on instruction execution timing. Dete
 ## API Reference
 
 ### Behavioral AntiDebug
-- `OutputDebugStringA` - Exception-based anti-debug implementation.
+- `OutputDebugStringA` - Checks last-error behavior and cross-checks IsDebuggerPresent/CheckRemoteDebuggerPresent.
 - `Sleep & SleepEx` - Measure elapsed time around a Sleep call to reveal the debugger detection.
 
 ### Direct Debugger Detection
@@ -65,12 +65,12 @@ Implements anti-debugging techniques based on instruction execution timing. Dete
 - `GetUserNameA & GetComputerNameA` - Retrieves system and user names to identify common sandbox.
 
 ### Process System Enumeration
-- `CreateToolhelp32Snapshot` - Retrive snapshot of running process and check against known processess.
+- `CreateToolhelp32Snapshot` - Take a snapshot of running processes and check them against known analysis tools.
 - `FindWindowA` - Detects GUI debuggers that users actively interact.
 
 ### System State Detection
 - `CountClipboardFormats` - Examines system clipboard format to identify analysis environments and sandboxes.
-- `ExitWindowsEx` - Analyzes how the operating system responds to shutdown, reboot, and logoff requests.
+- `ExitWindowsEx` - Read-only SeShutdownPrivilege inspection (does not call ExitWindowsEx).
 
 ### Timing Based Detection
 - `GetTickCount64` - Measures the artificial delays introduced by debugger.
