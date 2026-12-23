@@ -52,10 +52,15 @@ int main()
     PrintFileTime("  Accessed", &ftAccess);
     PrintFileTime("  Modified", &ftWrite);
     
-    // Set custom timestamp (e.g., January 1, 2024)
+    // Set custom timestamp (e.g., January 1, 2024). wDayOfWeek is ignored by
+    // SystemTimeToFileTime; wDay/wMonth/wYear must be valid.
     SYSTEMTIME newTime = {2024, 1, 0, 1, 12, 0, 0, 0};
     FILETIME newFileTime;
-    SystemTimeToFileTime(&newTime, &newFileTime);
+    if (!SystemTimeToFileTime(&newTime, &newFileTime)) {
+        printf("[-] SystemTimeToFileTime failed. Error: %lu\n", GetLastError());
+        CloseHandle(hFile);
+        return 1;
+    }
     
     // File time alter.
     if (SetFileTime(hFile, &newFileTime, &newFileTime, &newFileTime)) {
