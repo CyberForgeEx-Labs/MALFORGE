@@ -47,6 +47,15 @@ file(GLOB_RECURSE MALFORGE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/*.c"
 )
 
+# If the build tree lives inside the source tree (e.g. cmake -S . -B build), the
+# recursive glob also picks up CMake's compiler-probe sources such as
+# build/CMakeFiles/.../CMakeCCompilerId.c. Drop everything under the build dir.
+file(RELATIVE_PATH _malforge_rel_bin "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_BINARY_DIR}")
+if(NOT _malforge_rel_bin MATCHES "^\\.\\.")
+    string(REGEX REPLACE "([][+.*?^$()])" "\\\\\\1" _malforge_rel_bin_re "${_malforge_rel_bin}")
+    list(FILTER MALFORGE_SOURCES EXCLUDE REGEX "^${_malforge_rel_bin_re}(/|$)")
+endif()
+
 list(SORT MALFORGE_SOURCES)
 
 set(_idx 0)
