@@ -55,14 +55,20 @@ void PrintSectionHeader(const char* title) {
 }
 
 // Helper function to print memory protection flags
+// Protection constants (PAGE_*) are an enum, not bit flags: compare with ==.
 void PrintProtectionFlags(DWORD protect) {
     printf("    Protection: ");
-    if (protect & PAGE_EXECUTE_READWRITE) printf("PAGE_EXECUTE_READWRITE ");
-    else if (protect & PAGE_EXECUTE_READ) printf("PAGE_EXECUTE_READ ");
-    else if (protect & PAGE_READWRITE) printf("PAGE_READWRITE ");
-    else if (protect & PAGE_READONLY) printf("PAGE_READONLY ");
-    else if (protect & PAGE_EXECUTE) printf("PAGE_EXECUTE ");
-    else if (protect & PAGE_NOACCESS) printf("PAGE_NOACCESS ");
+    switch (protect) {
+        case PAGE_EXECUTE_READWRITE: printf("PAGE_EXECUTE_READWRITE"); break;
+        case PAGE_EXECUTE_READ:      printf("PAGE_EXECUTE_READ"); break;
+        case PAGE_EXECUTE_WRITECOPY: printf("PAGE_EXECUTE_WRITECOPY"); break;
+        case PAGE_EXECUTE:           printf("PAGE_EXECUTE"); break;
+        case PAGE_READWRITE:         printf("PAGE_READWRITE"); break;
+        case PAGE_WRITECOPY:         printf("PAGE_WRITECOPY"); break;
+        case PAGE_READONLY:          printf("PAGE_READONLY"); break;
+        case PAGE_NOACCESS:          printf("PAGE_NOACCESS"); break;
+        default:                     printf("0x%08lX", protect); break;
+    }
     printf("\n");
 }
 
