@@ -215,18 +215,24 @@ BOOL InjectDLL_CreateRemoteThread(DWORD pid, const char* dllPath) {
     DWORD waitResult = WaitForSingleObject(hThread, 5000);
     
     if (waitResult == WAIT_OBJECT_0) {
-        printf("    [+] Remote thread completed successfully\n");
-        success = TRUE;
+        DWORD exitCode = 0;
+        if (GetExitCodeThread(hThread, &exitCode) && exitCode != 0) {
+            printf("    [+] Remote thread completed (LoadLibrary returned non-zero)\n");
+            success = TRUE;
+        } else {
+            printf("    [-] Remote thread finished but LoadLibrary returned 0 (DLL load failed)\n");
+        }
     } else if (waitResult == WAIT_TIMEOUT) {
-        printf("    [!] Remote thread wait timeout\n");
-        success = TRUE; // May still have succeeded
+        printf("    [!] Remote thread wait timeout - leaving remote buffer mapped (thread may still be running)\n");
     } else {
         printf("    [-] WaitForSingleObject failed (Error: %lu)\n", GetLastError());
     }
 
-    // Cleanup
+    // Cleanup: only free the remote buffer if the thread is done with it.
     CloseHandle(hThread);
-    VirtualFreeEx(hProcess, pRemoteBuf, 0, MEM_RELEASE);
+    if (waitResult == WAIT_OBJECT_0) {
+        VirtualFreeEx(hProcess, pRemoteBuf, 0, MEM_RELEASE);
+    }
     CloseHandle(hProcess);
 
     return success;
@@ -309,15 +315,21 @@ BOOL InjectDLL_CreateRemoteThreadEx(DWORD pid, const char* dllPath) {
     DWORD waitResult = WaitForSingleObject(hThread, 5000);
     
     if (waitResult == WAIT_OBJECT_0) {
-        printf("    [+] Remote thread completed\n");
-        success = TRUE;
+        DWORD exitCode = 0;
+        if (GetExitCodeThread(hThread, &exitCode) && exitCode != 0) {
+            printf("    [+] Remote thread completed (LoadLibrary returned non-zero)\n");
+            success = TRUE;
+        } else {
+            printf("    [-] Remote thread finished but LoadLibrary returned 0 (DLL load failed)\n");
+        }
     } else if (waitResult == WAIT_TIMEOUT) {
-        printf("    [!] Thread wait timeout\n");
-        success = TRUE;
+        printf("    [!] Thread wait timeout - leaving remote buffer mapped\n");
     }
 
     CloseHandle(hThread);
-    VirtualFreeEx(hProcess, pRemoteBuf, 0, MEM_RELEASE);
+    if (waitResult == WAIT_OBJECT_0) {
+        VirtualFreeEx(hProcess, pRemoteBuf, 0, MEM_RELEASE);
+    }
     CloseHandle(hProcess);
 
     return success;
@@ -416,15 +428,21 @@ BOOL InjectDLL_NtCreateThreadEx(DWORD pid, const char* dllPath) {
     DWORD waitResult = WaitForSingleObject(hThread, 5000);
     
     if (waitResult == WAIT_OBJECT_0) {
-        printf("    [+] Remote thread completed\n");
-        success = TRUE;
+        DWORD exitCode = 0;
+        if (GetExitCodeThread(hThread, &exitCode) && exitCode != 0) {
+            printf("    [+] Remote thread completed (LoadLibrary returned non-zero)\n");
+            success = TRUE;
+        } else {
+            printf("    [-] Remote thread finished but LoadLibrary returned 0 (DLL load failed)\n");
+        }
     } else if (waitResult == WAIT_TIMEOUT) {
-        printf("    [!] Thread wait timeout\n");
-        success = TRUE;
+        printf("    [!] Thread wait timeout - leaving remote buffer mapped\n");
     }
 
     CloseHandle(hThread);
-    VirtualFreeEx(hProcess, pRemoteBuf, 0, MEM_RELEASE);
+    if (waitResult == WAIT_OBJECT_0) {
+        VirtualFreeEx(hProcess, pRemoteBuf, 0, MEM_RELEASE);
+    }
     CloseHandle(hProcess);
 
     return success;
@@ -452,7 +470,7 @@ void DemonstrateLoadLibrary() {
     
     if (hUser32 != NULL) {
         printf("[+] LoadLibraryExA succeeded!\n");
-        printf("    Module Handle: 0x%p\n");
+        printf("    Module Handle: 0x%p\n", (void*)hUser32);
         printf("    Flags: 0 (standard loading)\n\n");
         // Don't free user32.dll as it may be in use
     } else {
