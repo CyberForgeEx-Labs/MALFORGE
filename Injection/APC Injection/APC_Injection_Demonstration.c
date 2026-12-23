@@ -37,7 +37,7 @@ pNtQueueApcThreadEx2 NtQueueApcThreadEx2 = NULL;
 
 // Simple APC routine for demonstration
 VOID NTAPI SimpleApcRoutine(ULONG_PTR dwParam) {
-    printf("[APC] APC executed with parameter: %llu\n", dwParam);
+    printf("[APC] APC executed with parameter: %llu\n", (unsigned long long)dwParam);
 }
 
 // Thread function that enters alertable wait state
