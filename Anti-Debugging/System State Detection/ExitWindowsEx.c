@@ -1,85 +1,56 @@
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 BOOL CheckSystemShutdownBehavior() {
-    printf("[-] Testing system shutdown behavior...\n");
-    
-    // Attempt to shutdown the system
-    BOOL result = ExitWindowsEx(EWX_SHUTDOWN | EWX_FORCE, SHTDN_REASON_MAJOR_OTHER);
-    
-    DWORD lastError = GetLastError();
-    
-    printf("[*] ExitWindowsEx result: %s\n", result ? "TRUE" : "FALSE");
-    printf("[*] Last error code: %lu\n", lastError);
-    
-    // Analysis of results
-    if (result == TRUE) {
-        // Shutdown was initiated - unlikely in sandboxes
-        printf("[+] Shutdown initiated successfully (unexpected in restricted environments)\n");
-        return TRUE;
+    printf("[-] Inspecting shutdown capability (no shutdown is requested)...\n");
+
+    // Check whether the current process holds SeShutdownPrivilege instead of
+    // actually calling ExitWindowsEx, which would shut the machine down on an
+    // elevated account.
+    HANDLE hToken = NULL;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &hToken)) {
+        printf("[*] OpenProcessToken failed (%lu) - cannot inspect privilege\n", GetLastError());
+        return FALSE;
     }
-    else {
-        // Shutdown failed - analyze error codes
-        switch (lastError) {
-            case ERROR_SHUTDOWN_IN_PROGRESS:
-                printf("[+] Shutdown already in progress\n");
-                break;
-            case ERROR_ACCESS_DENIED:
-                printf("[+] Access denied - expected in user mode without privileges\n");
-                break;
-            case ERROR_FAIL_NOACTION_REBOOT:
-                printf("[+] No action taken - possible sandbox behavior\n");
-                return TRUE;
-            case ERROR_INVALID_PARAMETER:
-                printf("[-] Invalid parameters provided\n");
-                break;
-            case 0:
-                printf("[-] No error code but call failed - suspicious behavior\n");
-                return TRUE;
-            default:
-                printf("[*] Shutdown failed with error: %lu\n", lastError);
-                break;
+
+    LUID shutdownLuid = {0};
+    BOOL hasPriv = FALSE;
+    if (LookupPrivilegeValueA(NULL, SE_SHUTDOWN_NAME, &shutdownLuid)) {
+        DWORD len = 0;
+        GetTokenInformation(hToken, TokenPrivileges, NULL, 0, &len);
+        TOKEN_PRIVILEGES* p = (TOKEN_PRIVILEGES*)malloc(len);
+        if (p && GetTokenInformation(hToken, TokenPrivileges, p, len, &len)) {
+            for (DWORD i = 0; i < p->PrivilegeCount; i++) {
+                if (p->Privileges[i].Luid.LowPart == shutdownLuid.LowPart &&
+                    p->Privileges[i].Luid.HighPart == shutdownLuid.HighPart) {
+                    hasPriv = TRUE;
+                    printf("[*] SeShutdownPrivilege present (state: %s)\n",
+                           (p->Privileges[i].Attributes & SE_PRIVILEGE_ENABLED) ? "ENABLED" : "DISABLED");
+                }
+            }
         }
+        free(p);
     }
-    
-    return FALSE;
+    CloseHandle(hToken);
+
+    if (!hasPriv) {
+        printf("[+] SeShutdownPrivilege not held - exit/shutdown would be denied\n");
+    }
+    return FALSE; // no forced shutdown is performed by this demo
 }
 
 BOOL CheckRebootBehavior() {
-    // Attempt to reboot the system
-    BOOL result = ExitWindowsEx(EWX_REBOOT | EWX_FORCEIFHUNG, SHTDN_REASON_MAJOR_SOFTWARE);
-    
-    DWORD lastError = GetLastError();
-    
-    printf("[+] Reboot attempt result: %s\n", result ? "TRUE" : "FALSE");
-    printf("[+] Last error code: %lu\n", lastError);
-    
-    // Sandboxes often have specific behaviors for reboot attempts
-    if (result == FALSE && lastError == 0) {
-        printf("[+] Silent failure - common in analysis environments\n");
-        return TRUE;
-    }
-    
+    // Read-only capability probe; mirrors CheckSystemShutdownBehavior without
+    // issuing EWX_REBOOT.
+    printf("[*] Reboot behavior probe is informational only; EWX_REBOOT is not issued.\n");
     return FALSE;
 }
 
 BOOL CheckLogoffBehavior() {
-    printf("[*] Testing user logoff behavior...\n");
-    
-    // Attempt to logoff current user
-    BOOL result = ExitWindowsEx(EWX_LOGOFF, 0);
-    
-    DWORD lastError = GetLastError();
-    
-    printf("[+] Logoff attempt result: %s\n", result ? "TRUE" : "FALSE");
-    printf("[+] Last error code: %lu\n", lastError);
-    
-    // Analysis environments may handle logoff differently
-    if (result == TRUE) {
-        printf("[+] Logoff initiated - unexpected in automated analysis\n");
-        return TRUE;
-    }
-    
+    // Read-only capability probe; mirrors CheckSystemShutdownBehavior without
+    // issuing EWX_LOGOFF.
+    printf("[*] Logoff behavior probe is informational only; EWX_LOGOFF is not issued.\n");
     return FALSE;
 }
 
