@@ -1,39 +1,12 @@
 #include <windows.h>
 #include <stdio.h>
 #include <tlhelp32.h>
-
-// Native API structures and definitions
-// standadization of the status code.
-typedef LONG NTSTATUS;
-#define NT_SUCCESS(Status) (((NTSTATUS)(Status)) >= 0)
-#define STATUS_SUCCESS ((NTSTATUS)0x00000000L)
-
+#include <winternl.h>
 
 // Section access rights (only define if not already defined)
 #ifndef SECTION_MAP_EXECUTE_EXPLICIT
 #define SECTION_MAP_EXECUTE_EXPLICIT 0x0020
 #endif
-
-// Object attributes structure
-typedef struct _OBJECT_ATTRIBUTES {
-    ULONG Length;
-    HANDLE RootDirectory;
-    PVOID ObjectName;
-    ULONG Attributes;
-    PVOID SecurityDescriptor;
-    PVOID SecurityQualityOfService;
-} OBJECT_ATTRIBUTES, *POBJECT_ATTRIBUTES;
-
-
-// Initialize object attributes macro
-#define InitializeObjectAttributes(p, n, a, r, s) { \
-    (p)->Length = sizeof(OBJECT_ATTRIBUTES); \
-    (p)->RootDirectory = r; \
-    (p)->Attributes = a; \
-    (p)->ObjectName = n; \
-    (p)->SecurityDescriptor = s; \
-    (p)->SecurityQualityOfService = NULL; \
-}
 
 // Native API function prototypes
 typedef NTSTATUS(WINAPI* pNtCreateSection)(
