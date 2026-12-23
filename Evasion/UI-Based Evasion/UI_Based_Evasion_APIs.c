@@ -144,12 +144,12 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
             HDC hdc = BeginPaint(hwnd, &ps);
             
             // Draw text on the window
-            TextOutA(hdc, 20, 20, "Educational Hotkey & Window Demo", 35);
-            TextOutA(hdc, 20, 60, "Press registered hotkeys:", 26);
-            TextOutA(hdc, 40, 90, "Ctrl+Alt+E: Exit", 16);
-            TextOutA(hdc, 40, 120, "Ctrl+Alt+H: Help", 16);
-            TextOutA(hdc, 40, 150, "Win+F9: Custom action", 21);
-            TextOutA(hdc, 20, 200, "Check console for hotkey events", 30);
+            TextOutA(hdc, 20, 20, "Educational Hotkey & Window Demo", lstrlenA("Educational Hotkey & Window Demo"));
+            TextOutA(hdc, 20, 60, "Press registered hotkeys:", lstrlenA("Press registered hotkeys:"));
+            TextOutA(hdc, 40, 90, "Ctrl+Alt+E: Exit", lstrlenA("Ctrl+Alt+E: Exit"));
+            TextOutA(hdc, 40, 120, "Ctrl+Alt+H: Help", lstrlenA("Ctrl+Alt+H: Help"));
+            TextOutA(hdc, 40, 150, "Win+F9: Custom action", lstrlenA("Win+F9: Custom action"));
+            TextOutA(hdc, 20, 200, "Check console for hotkey events", lstrlenA("Check console for hotkey events"));
             
             EndPaint(hwnd, &ps);
             return 0;
