@@ -28,9 +28,21 @@ BOOL DetectVMAdvanced() {
     DWORD logicalProcessorCount = 0;
     DWORD physicalCoreCount = 0;
     
-    // Get buffer size
-    GetLogicalProcessorInformation(NULL, &returnLength);
+    // Get buffer size. First call is expected to fail with ERROR_INSUFFICIENT_BUFFER.
+    if (!GetLogicalProcessorInformation(NULL, &returnLength) &&
+        GetLastError() != ERROR_INSUFFICIENT_BUFFER) {
+        printf("[-] GetLogicalProcessorInformation size query failed (Error: %lu)\n", GetLastError());
+        return FALSE;
+    }
+    if (returnLength == 0) {
+        printf("[-] GetLogicalProcessorInformation returned an empty buffer size\n");
+        return FALSE;
+    }
     buffer = (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION)malloc(returnLength);
+    if (!buffer) {
+        printf("[-] Memory allocation failed\n");
+        return FALSE;
+    }
     
     if (!GetLogicalProcessorInformation(buffer, &returnLength)) {
         printf("[-] GetLogicalProcessorInformation failed\n");
