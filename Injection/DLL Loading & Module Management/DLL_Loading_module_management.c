@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <psapi.h>
+#include <winternl.h>
 
 // Function pointer type for LdrLoadDll (native API)
 typedef NTSTATUS (NTAPI *pLdrLoadDll)(
@@ -9,13 +10,6 @@ typedef NTSTATUS (NTAPI *pLdrLoadDll)(
     PVOID ModuleFileName,  // PUNICODE_STRING
     PHANDLE ModuleHandle
 );
-
-// UNICODE_STRING structure for LdrLoadDll
-typedef struct _UNICODE_STRING {
-    USHORT Length;
-    USHORT MaximumLength;
-    PWSTR  Buffer;
-} UNICODE_STRING, *PUNICODE_STRING;
 
 // Helper function to initialize UNICODE_STRING
 void InitUnicodeString(PUNICODE_STRING DestinationString, PCWSTR SourceString) {
