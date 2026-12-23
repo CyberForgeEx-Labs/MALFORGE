@@ -5,22 +5,22 @@
 #pragma comment(lib, "shlwapi.lib")
 
 // function prototypes
-void FindFirstFile_FindNextFile();
-void GetWindowsDirectory();
-void GetSystemDirectory();
-void PathFileExists();
-void GetLogicalDrivess();
+void Demo_FindFirstFile_FindNextFile();
+void Demo_GetWindowsDirectory();
+void Demo_GetSystemDirectory();
+void Demo_PathFileExists();
+void Demo_GetLogicalDrives();
 
 int main() 
 {
 
     printf("File System Enumeration API Usage\n");
 
-    FindFirstFile_FindNextFile();
-    GetWindowsDirectory();
-    GetSystemDirectory();
-    PathFileExists();
-    GetLogicalDrivess();
+    Demo_FindFirstFile_FindNextFile();
+    Demo_GetWindowsDirectory();
+    Demo_GetSystemDirectory();
+    Demo_PathFileExists();
+    Demo_GetLogicalDrives();
 
     printf("\nPress Enter to exit...");
     getchar();
@@ -29,7 +29,7 @@ int main()
 
 // FindFirstFileA + FindNextFileA
 // Purpose: List all files in a directory
-void FindFirstFile_FindNextFile() {
+void Demo_FindFirstFile_FindNextFile() {
     printf("\nFindFirstFileA + FindNextFileA \n\n");
     
     WIN32_FIND_DATAA findData;
@@ -73,7 +73,7 @@ void FindFirstFile_FindNextFile() {
 
 // GetWindowsDirectoryA
 // Purpose: Get the Windows installation directory path
-void GetWindowsDirectory() {
+void Demo_GetWindowsDirectory() {
     printf("\nGetWindowsDirectoryA \n\n");
     
     char windowsDir[MAX_PATH];
@@ -92,7 +92,7 @@ void GetWindowsDirectory() {
 
 // GetSystemDirectoryA
 // Purpose: Get the System32 directory path
-void GetSystemDirectory() {
+void Demo_GetSystemDirectory() {
     printf("\nGetSystemDirectoryA \n\n");
     
     char systemDir[MAX_PATH];
@@ -111,7 +111,7 @@ void GetSystemDirectory() {
 
 // PathFileExistsA
 // Purpose: Check if files or directories exist
-void PathFileExists() {
+void Demo_PathFileExists() {
     printf("\nPathFileExistsA \n\n");
     
     // Array of paths to test
@@ -133,7 +133,7 @@ void PathFileExists() {
 
 // GetLogicalDrives
 // Purpose: List all available drives (A:, C:, D:, etc.)
-void GetLogicalDrivess() {
+void Demo_GetLogicalDrives() {
     printf("\nGetLogicalDrives\n\n");
     
     // Get bitmask of all logical drives
