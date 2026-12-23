@@ -104,15 +104,17 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
             break;
             
         case WM_INPUT: {
-            UINT dwSize;
+            UINT dwSize = 0;
             
             // Get the size of raw input data
-            GetRawInputData((HRAWINPUT)lParam, RID_INPUT, NULL, &dwSize, 
-                          sizeof(RAWINPUTHEADER));
+            if (GetRawInputData((HRAWINPUT)lParam, RID_INPUT, NULL, &dwSize, 
+                          sizeof(RAWINPUTHEADER)) == (UINT)-1 || dwSize == 0) {
+                printf("[-] GetRawInputData(size) failed\n");
+                return 0;
+            }
             
             LPBYTE lpb = (LPBYTE)malloc(dwSize);
             if (lpb == NULL) {
-                free(lpb);
                 return 0;
             }
             
