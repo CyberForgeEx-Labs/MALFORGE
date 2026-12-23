@@ -247,12 +247,12 @@ Target Process Memory
 
 ### Microsoft Visual C++
 ```console
-cl.exe /Zi /DEBUG beloe_apis.c user32.lib kernel32.lib rpcrt4.lib advapi32.lib ntdll.lib
+cl.exe /Zi /DEBUG Specialized_Techniques.c user32.lib kernel32.lib rpcrt4.lib advapi32.lib psapi.lib
 ```
 
 ### MinGW GCC
 ```console
-gcc -O2 beloe_apis.c -o beloe_apis.exe -luser32 -lkernel32 -lrpcrt4 -ladvapi32 -lntdll
+gcc -O2 Specialized_Techniques.c -o Specialized_Techniques.exe -luser32 -lkernel32 -lrpcrt4 -ladvapi32 -lpsapi
 ```
 
 ---
