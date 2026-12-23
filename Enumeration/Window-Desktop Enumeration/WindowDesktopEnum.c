@@ -237,6 +237,10 @@ void AdvancedWindowAnalysis()
    
     const int MAX_WINDOWS = 1000;
     WindowInfo* windows = (WindowInfo*)malloc(MAX_WINDOWS * sizeof(WindowInfo));
+    if (!windows) {
+        printf("[-] Memory allocation failed!\n");
+        return;
+    }
     EnumWindowsData data = {windows, 0, MAX_WINDOWS};
     
     EnumWindows(EnumWindowsProc, (LPARAM)&data);
