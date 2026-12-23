@@ -33,17 +33,11 @@ int main()
     DWORD dwDataLen = 0;
     char szPassword[] = "7N3:Y20w1!4{sB^{"; // Random Secure Password
     
-    // Acquire cryptographic context
-    if (!CryptAcquireContext(&hCryptProv, NULL, MS_ENH_RSA_AES_PROV, PROV_RSA_AES, 0)) {
-        if (GetLastError() == NTE_BAD_KEYSET) {
-            if (!CryptAcquireContext(&hCryptProv, NULL, MS_ENH_RSA_AES_PROV, PROV_RSA_AES, CRYPT_NEWKEYSET)) {
-                printf("[-] Error acquiring context: %ld\n", GetLastError());
-                return 1;
-            }
-        } else {
-            printf("[-] Error acquiring context: %ld\n", GetLastError());
-            return 1;
-        }
+    // Acquire cryptographic context (ephemeral session; do not create a
+    // persistent key container in the user profile for symmetric-only demos).
+    if (!CryptAcquireContext(&hCryptProv, NULL, MS_ENH_RSA_AES_PROV, PROV_RSA_AES, CRYPT_VERIFYCONTEXT)) {
+        printf("[-] Error acquiring context: %ld\n", GetLastError());
+        return 1;
     }
     printf("[+] Cryptographic context acquired.\n");
     
