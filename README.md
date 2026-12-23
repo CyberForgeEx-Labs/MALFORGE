@@ -23,6 +23,7 @@
 - [Overview](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-overview)
 - [Project Architecture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#%EF%B8%8F-project-architecture)
 - [Getting Started](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-getting-started)
+- [How to Build & Run the 57 Samples](RUNNING.md)
 - [Documentation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-documentation)
 - [Security Considerations](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-security-considerations)
 - [Contributing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-contributing)
@@ -138,6 +139,16 @@ gcc "Enumeration/Process Enumeration/ProcessEnumeration.c" -o ProcessEnumeration
 
 See the per-module README for the APIs each sample demonstrates and its system
 libraries.
+
+### Run and test all 57 samples
+
+**[RUNNING.md](RUNNING.md) is the step-by-step guide**: what each `.exe` does,
+what to press or pass, and which files it creates. It also covers the automatic
+smoke test for the 31 non-interactive samples:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\smoke-test.ps1
+```
 
 ### Repository Structure
 
