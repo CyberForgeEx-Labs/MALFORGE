@@ -13,7 +13,7 @@ typedef PVOID(NTAPI* pRtlCreateHeap)(
     PVOID Parameters
 );
 
-typedef BOOLEAN(NTAPI* pRtlDestroyHeap)(
+typedef PVOID(NTAPI* pRtlDestroyHeap)(
     PVOID HeapHandle
 );
 
@@ -165,10 +165,13 @@ void Demo_HeapReAlloc() {
             
             if (pSmaller) {
                 printf("[+] Reallocated: 0x%p (%zu bytes)\n", pSmaller, smallerSize);
-                printf("    Content (truncated): '%s'\n", pSmaller);
+                printf("    Content (truncated): '%.*s'\n", (int)smallerSize, pSmaller);
 
                 HeapFree(hHeap, 0, pSmaller);
                 printf("[+] Memory freed\n");
+            } else {
+                // On failure the original block is still valid; release it.
+                HeapFree(hHeap, 0, pNewBuffer);
             }
         }
     } else {
@@ -190,7 +193,8 @@ void Demo_GetProcessHeap() {
                 &heapInfo, sizeof(heapInfo), NULL)) {
             printf("    Heap Type: %s\n", 
                    heapInfo == 0 ? "Standard" : 
-                   heapInfo == 1 ? "LAL (Low Fragmentation)" : "Unknown");
+                   heapInfo == 1 ? "Low Fragmentation Heap (LFH)" :
+                   heapInfo == 2 ? "Segment Heap" : "Unknown");
         }
 
         printf("\n--- Using Default Heap ---\n");
@@ -379,8 +383,13 @@ void Demo_GlobalAlloc() {
             printf("[+] Reallocated: 0x%p (1024 bytes)\n", hNewRealloc);
             printf("    Address %s\n", 
                    (hNewRealloc == hRealloc) ? "unchanged" : "changed");
-            
-            printf("    Content preserved: '%s'\n", (char*)hNewRealloc);
+
+            // GMEM_MOVEABLE returns a handle, not a pointer: lock before read.
+            LPVOID pContent = GlobalLock(hNewRealloc);
+            if (pContent) {
+                printf("    Content preserved: '%s'\n", (char*)pContent);
+                GlobalUnlock(hNewRealloc);
+            }
             
             GlobalFree(hNewRealloc);
             printf("[+] Memory freed\n");
