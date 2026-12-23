@@ -83,12 +83,12 @@ echo 101 RCDATA "payload.bin" > resources.rc
 
 # 2. Compile
 rc.exe resources.rc
-cl.exe Resource_Loading_Demo.c resources.res
+cl.exe Dynamic_Code_Loading.c resources.res
 ```
 
 ### Without resource (demo mode – shows error handling)
 ```bash
-cl.exe Resource_Loading_Demo.c
+cl.exe Dynamic_Code_Loading.c
 ```
 
 ### (will print "Resource not found" – expected)
@@ -97,7 +97,7 @@ cl.exe Resource_Loading_Demo.c
 ### MinGW / GCC
 ```bash
 windres resources.rc -O coff -o resources.res
-gcc Resource_Loading_Demo.c resources.res -o ResourceDemo.exe
+gcc Dynamic_Code_Loading.c resources.res -o Dynamic_Code_Loading.exe
 ```
 
 ---
