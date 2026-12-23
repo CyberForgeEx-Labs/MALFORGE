@@ -42,7 +42,7 @@ int main()
         printf("[-] Error generating random data: %ld\n", GetLastError());
         goto cleanup;
     }
-    printf("[+] Generated %d random bytes:\n", sizeof(pbRandomData));
+    printf("[+] Generated %zu random bytes:\n", sizeof(pbRandomData));
     PrintHex("    ", pbRandomData, sizeof(pbRandomData));
     printf("\n");
     
