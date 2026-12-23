@@ -178,22 +178,21 @@ void DisplayTokenGroups(HANDLE hToken) {
 }
 
 /*
- * AdjustTokenPrivileges (Safe Query Mode)
- * Shows how to CHECK privilege status without actually enabling them
+ * AdjustTokenPrivileges (Query Mode)
+ * Shows how to inspect whether a privilege is held without enabling it.
  * Auditing what privileges could be enabled.
  */
 void Demo_AdjustTokenPrivileges() {
     printf("\n[+]AdjustTokenPrivileges (Query Mode)\n\n");
 
-
     HANDLE hToken = NULL;
     
-    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY | TOKEN_ADJUST_PRIVILEGES, &hToken)) {
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &hToken)) {
         printf("[!] OpenProcessToken failed: %lu\n", GetLastError());
         return;
     }
 
-    printf("[*] Attempting to check SeDebugPrivilege status...\n");
+    printf("[*] Looking up SeDebugPrivilege status (read-only)...\n");
 
     // Lookup the LUID for SeDebugPrivilege
     TOKEN_PRIVILEGES tp = {0};
@@ -205,51 +204,40 @@ void Demo_AdjustTokenPrivileges() {
         return;
     }
 
-    // Set attributes to SE_PRIVILEGE_ENABLED to test
-    tp.Privileges[0].Attributes = SE_PRIVILEGE_ENABLED;
+    // Query the current privilege list read-only: no token mutation.
+    DWORD dwLength = 0;
+    GetTokenInformation(hToken, TokenPrivileges, NULL, 0, &dwLength);
+    TOKEN_PRIVILEGES* pPrivs = (TOKEN_PRIVILEGES*)malloc(dwLength);
+    if (!pPrivs) {
+        printf("[!] Out of memory\n");
+        CloseHandle(hToken);
+        return;
+    }
 
-    // Save previous state
-    TOKEN_PRIVILEGES tpPrevious = {0};
-    DWORD dwReturnLength = 0;
-
-    printf("[*] Checking if privilege can be adjusted...\n");
-    
-    // Call with return previous state to check current status
-    BOOL result = AdjustTokenPrivileges(
-        hToken,
-        FALSE,              // Do not disable all
-        &tp,                // New privileges
-        sizeof(TOKEN_PRIVILEGES),
-        &tpPrevious,        // Previous state
-        &dwReturnLength
-    );
-
-    if (result) {
-        DWORD error = GetLastError();
-        
-        if (error == ERROR_SUCCESS) {
-            printf("[+] Privilege check successful\n");
-            
-            // Restore previous state immediately (undo any change)
-            AdjustTokenPrivileges(hToken, FALSE, &tpPrevious, 
-                                 sizeof(TOKEN_PRIVILEGES), NULL, NULL);
-            
-            printf("[*] Previous state: %s\n", 
-                   (tpPrevious.Privileges[0].Attributes & SE_PRIVILEGE_ENABLED) 
-                   ? "ENABLED" : "DISABLED");
-            printf("[*] Privilege state restored to original\n");
-            
-        } else if (error == ERROR_NOT_ALL_ASSIGNED) {
-            printf("[!] Privilege not held by this process\n");
+    if (GetTokenInformation(hToken, TokenPrivileges, pPrivs, dwLength, &dwLength)) {
+        BOOL held = FALSE;
+        for (DWORD i = 0; i < pPrivs->PrivilegeCount; i++) {
+            if (pPrivs->Privileges[i].Luid.LowPart == tp.Privileges[0].Luid.LowPart &&
+                pPrivs->Privileges[i].Luid.HighPart == tp.Privileges[0].Luid.HighPart) {
+                held = TRUE;
+                DWORD attr = pPrivs->Privileges[i].Attributes;
+                printf("[+] SeDebugPrivilege is present in the token (state: %s, attributes: 0x%08lX)\n",
+                       (attr & SE_PRIVILEGE_ENABLED) ? "ENABLED" : "DISABLED", attr);
+            }
+        }
+        if (!held) {
+            printf("[!] SeDebugPrivilege is not held by this process token\n");
             printf("[*] This is normal for non-elevated processes\n");
         }
     } else {
-        printf("[!] AdjustTokenPrivileges failed: %lu\n", GetLastError());
+        printf("[!] GetTokenInformation(TokenPrivileges) failed: %lu\n", GetLastError());
     }
 
-    printf("\n[*] IMPORTANT: No privileges were actually modified\n");
-    printf("[*] This demonstration only queries privilege status\n");
+    printf("\n[*] IMPORTANT: No privileges were modified (read-only query)\n");
+    printf("[*] To enable a privilege you already hold, AdjustTokenPrivileges is required;\n");
+    printf("[*] this demonstration does not call it.\n");
 
+    free(pPrivs);
     CloseHandle(hToken);
 }
 
