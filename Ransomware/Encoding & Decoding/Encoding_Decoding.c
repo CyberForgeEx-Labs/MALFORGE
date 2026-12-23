@@ -24,7 +24,10 @@ void DemonstrateBase64() {
                           0x72, 0x6C, 0x64, 0x21}; // "Hello World!" in hex.
     DWORD dataLen = sizeof(originalData);
     
-    printf("[+] Original Data: \"%s\"\n", originalData);
+    char originalText[sizeof(originalData) + 1];
+    memcpy(originalText, originalData, sizeof(originalData));
+    originalText[sizeof(originalData)] = '\0';
+    printf("[+] Original Data: \"%s\"\n", originalText);
     PrintHex("[+] Binary (hex):  ", originalData, dataLen);
     printf("\n");
     
@@ -83,8 +86,9 @@ void DemonstrateBase64() {
         return;
     }
     
+    // decodedData is not NUL-terminated; print as a bounded string.
     printf("[+]   SUCCESS: Decoded from Base64\n");
-    printf("[+]   Decoded Data: \"%s\"\n", decodedData);
+    printf("[+]   Decoded Data: \"%.*s\"\n", (int)decodedLen, (char*)decodedData);
     PrintHex("[+]   Binary (hex):  ", decodedData, decodedLen);
     
     // Verify data integrity
