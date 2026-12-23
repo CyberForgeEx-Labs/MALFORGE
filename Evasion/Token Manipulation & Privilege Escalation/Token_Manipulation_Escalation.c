@@ -155,6 +155,8 @@ BOOL DemonstrateSystemImpersonation()
                                         TOKEN_QUERY, &hToken)) {
                        
                         _tprintf(TEXT("[SUCCESS] Opened token from %s\n"), pe32.szExeFile);
+                        CloseHandle(hProcess);
+                        hProcess = NULL;
                         bResult = TRUE;
                         break;
                     }
@@ -164,6 +166,7 @@ BOOL DemonstrateSystemImpersonation()
         } while (Process32Next(hProcessSnap, &pe32));
     }
     if (hProcessSnap) CloseHandle(hProcessSnap);
+    if (hProcess) CloseHandle(hProcess);
     if (!bResult) {
         _tprintf(TEXT("[INFO] Could not access system process tokens. Trying current process token.\n"));
        
