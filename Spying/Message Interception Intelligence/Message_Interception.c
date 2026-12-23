@@ -47,7 +47,7 @@ LRESULT CALLBACK DemoWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
     switch(msg) {
         case WM_CUSTOM_COMMAND:
             printf("  [WindowProc] Received WM_CUSTOM_COMMAND: wParam=%llu, lParam=%lld\n", 
-                   wParam, lParam);
+                   (unsigned long long)wParam, (long long)lParam);
             return 100; // Custom return value
             
         case WM_CUSTOM_DATA:
@@ -131,7 +131,7 @@ void Demo_GetMessage() {
         count++;
         printf("[Msg #%d] Intercepted: %s (0x%04X) - wParam=%llu, lParam=%lld\n",
                count, GetMessageName(msg.message), msg.message, 
-               msg.wParam, msg.lParam);
+               (unsigned long long)msg.wParam, (long long)msg.lParam);
         
         TranslateMessage(&msg);
         DispatchMessageA(&msg); // Send to window procedure
@@ -247,7 +247,8 @@ DWORD WINAPI ThreadMessageReceiver(LPVOID param) {
     while (GetMessageA(&msg, NULL, 0, 0)) {
         count++;
         printf("  [Thread %lu] Received message #%d: %s - wParam=%llu\n",
-               GetCurrentThreadId(), count, GetMessageName(msg.message), msg.wParam);
+               GetCurrentThreadId(), count, GetMessageName(msg.message),
+               (unsigned long long)msg.wParam);
         
         if (msg.message == WM_QUIT || count >= 5) {
             printf("  [Thread %lu] Exiting...\n", GetCurrentThreadId());
@@ -432,7 +433,7 @@ void Demo_MessageIntelligence() {
         
         printf("[%04d] %s (0x%04X) wParam=%llu lParam=%lld\n",
                totalMessages, GetMessageName(msg.message), msg.message,
-               msg.wParam, msg.lParam);
+               (unsigned long long)msg.wParam, (long long)msg.lParam);
         
         DispatchMessageA(&msg);
     }
