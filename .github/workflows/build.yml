@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (CMake, MSVC)
+        run: cmake -S . -B build -A x64
+
+      - name: Build (MSVC)
+        run: cmake --build build --config Release --parallel
+
+      - name: Verify all samples were produced
+        shell: pwsh
+        run: |
+          $exes = Get-ChildItem -Path build -Recurse -Filter *.exe
+          Write-Host "Built executables: $($exes.Count)"
+          if ($exes.Count -ne 57) {
+            throw "Expected 57 executables, found $($exes.Count)"
+          }
