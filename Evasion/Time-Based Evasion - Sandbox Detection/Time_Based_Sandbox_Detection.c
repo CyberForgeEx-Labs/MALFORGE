@@ -31,13 +31,20 @@ VOID CALLBACK TimerProc(HWND hwnd, UINT uMsg, UINT_PTR idEvent, DWORD dwTime) {
 BOOL DemonstrateNtDelayExecution()
 {
     printf("\n[+] Demonstrating NtDelayExecution\n");
-    HMODULE ntdll = LoadLibrary("ntdll.dll");
+    HMODULE ntdll = GetModuleHandleA("ntdll.dll");
+    if (!ntdll) {
+        printf("[-] ntdll.dll not loaded\n");
+        return FALSE;
+    }
     pNtDelayExecution NtDelayExecution = (pNtDelayExecution)GetProcAddress(ntdll, "NtDelayExecution");
+    if (!NtDelayExecution) {
+        printf("[-] NtDelayExecution not found\n");
+        return FALSE;
+    }
     LARGE_INTEGER delay;
     delay.QuadPart = -10000000LL;  // 1 second
     NtDelayExecution(FALSE, &delay);
     printf("[SUCCESS] NtDelayExecution: Delayed by 1 second.\n");
-    FreeLibrary(ntdll);
     return TRUE;
 }
 
@@ -104,13 +111,30 @@ BOOL DemonstrateSelect()
 BOOL DemonstrateIcmpSendEcho()
 {
     printf("\n[+] Demonstrating IcmpSendEcho\n");
+    // Offline demo: use the loopback address rather than sending traffic to an
+    // external resolver, and check every return value before claiming success.
     HANDLE hIcmp = IcmpCreateFile();
-    IPAddr destAddr = inet_addr("8.8.8.8");
+    if (hIcmp == INVALID_HANDLE_VALUE) {
+        printf("[-] IcmpCreateFile failed (Error: %lu)\n", GetLastError());
+        return FALSE;
+    }
+    IPAddr destAddr = inet_addr("127.0.0.1");
     char sendData[32] = "Echo request";
     DWORD replySize = sizeof(ICMP_ECHO_REPLY) + sizeof(sendData) + 8;
     void* replyBuffer = malloc(replySize);
-    IcmpSendEcho(hIcmp, destAddr, sendData, sizeof(sendData), NULL, replyBuffer, replySize, 1000);
-    printf("[SUCCESS] IcmpSendEcho: Echo reply received after up to 1 second.\n");
+    if (!replyBuffer) {
+        IcmpCloseHandle(hIcmp);
+        return FALSE;
+    }
+    DWORD ret = IcmpSendEcho(hIcmp, destAddr, sendData, sizeof(sendData), NULL, replyBuffer, replySize, 1000);
+    if (ret == 0) {
+        printf("[-] IcmpSendEcho failed (Error: %lu)\n", GetLastError());
+        free(replyBuffer);
+        IcmpCloseHandle(hIcmp);
+        return FALSE;
+    }
+    printf("[SUCCESS] IcmpSendEcho: reply received from loopback (status %lu).\n",
+           ((PICMP_ECHO_REPLY)replyBuffer)->Status);
     free(replyBuffer);
     IcmpCloseHandle(hIcmp);
     return TRUE;
