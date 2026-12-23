@@ -16,21 +16,26 @@ void CheckDebugger_OutputDebugString()
     
     printf("[*] GetLastError() returned: 0x%lX\n", errorCode);
     
-    // If debugger is present: error stays as 0x12345678 (unchanged)
-    // If no debugger: Windows sets error to ERROR_INVALID_HANDLE (6)
-    if (errorCode == 0x12345678) {
-        // Error code did NOT change = debugger consumed the message.
-        printf("[!] DEBUGGER DETECTED!\n");
-        printf("[!] Reason: OutputDebugStringA did not set error (debugger consumed message)\n");
-        ExitProcess(1);
-    } 
-    else if (errorCode == ERROR_INVALID_HANDLE) {
-        // Error code changed to 6 = no debugger present
+    // Documented behavior: when no debugger is attached OutputDebugString sets
+    // ERROR_INVALID_HANDLE (6). However, on modern Windows the error can also
+    // remain unchanged, so an unchanged value is inconclusive rather than proof
+    // that a debugger consumed the message.
+    if (errorCode == ERROR_INVALID_HANDLE) {
         printf("[+] No debugger detected (ERROR_INVALID_HANDLE received).\n");
-    } 
-    else {
+    } else if (errorCode != 0x12345678) {
         printf("[+] No debugger detected (error code: 0x%lX).\n", errorCode);
+    } else {
+        printf("[!] OutputDebugStringA left last-error unchanged (inconclusive).\n");
     }
+
+    // Cross-check with the documented process-debug flags.
+    BOOL remote = FALSE;
+    CheckRemoteDebuggerPresent(GetCurrentProcess(), &remote);
+    if (IsDebuggerPresent() || remote) {
+        printf("[!] DEBUGGER DETECTED via IsDebuggerPresent/CheckRemoteDebuggerPresent.\n");
+        ExitProcess(1);
+    }
+    printf("[+] IsDebuggerPresent/CheckRemoteDebuggerPresent report no debugger.\n");
 }
 
 int main() 
