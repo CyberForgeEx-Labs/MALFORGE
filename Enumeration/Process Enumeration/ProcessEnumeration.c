@@ -121,9 +121,14 @@ void GetProcessTimesInfo(DWORD dwPID) {
     FILETIME ftCreation, ftExit, ftKernel, ftUser;
     
     if (GetProcessTimes(hProcess, &ftCreation, &ftExit, &ftKernel, &ftUser)) {
+        ULARGE_INTEGER k, u;
+        k.LowPart = ftKernel.dwLowDateTime;
+        k.HighPart = ftKernel.dwHighDateTime;
+        u.LowPart = ftUser.dwLowDateTime;
+        u.HighPart = ftUser.dwHighDateTime;
         printf("Process ID: %lu\n", dwPID);
-        printf("Kernel Time: %lu ms\n", ftKernel.dwLowDateTime / 10000);
-        printf("User Time: %lu ms\n", ftUser.dwLowDateTime / 10000);
+        printf("Kernel Time: %llu ms\n", (unsigned long long)(k.QuadPart / 10000));
+        printf("User Time: %llu ms\n", (unsigned long long)(u.QuadPart / 10000));
         printf("Process Creation Time: %08lx:%08lx\n", ftCreation.dwHighDateTime, ftCreation.dwLowDateTime);
     } else {
         printf("GetProcessTimes failed\n");
