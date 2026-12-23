@@ -16,21 +16,30 @@ void EnumDeviceDriversExample() {
     
     LPVOID drivers[MAX_MODULES];
     DWORD cbNeeded = 0;
-    
-    // First call to get the size needed
-    if (!EnumDeviceDrivers(drivers, sizeof(drivers), &cbNeeded)) {
-        printf("EnumDeviceDrivers failed: %lu\n", GetLastError());
+    DWORD driverCount = 0;
+
+    // Two-call pattern: first call with a NULL buffer to get the required size.
+    if (!EnumDeviceDrivers(NULL, 0, &cbNeeded)) {
+        printf("EnumDeviceDrivers(size probe) failed: %lu\n", GetLastError());
         return;
     }
-    
     if (cbNeeded == 0) {
         printf("No device drivers found or cbNeeded is 0\n");
         return;
     }
-    
-    DWORD driverCount = cbNeeded / sizeof(LPVOID);
-    
-    // Ensure we don't exceed array bounds
+
+    driverCount = cbNeeded / sizeof(LPVOID);
+    if (driverCount > MAX_MODULES) {
+        printf("WARNING: %lu drivers reported; showing first %d\n", driverCount, MAX_MODULES);
+        driverCount = MAX_MODULES;
+    }
+
+    if (!EnumDeviceDrivers(drivers, driverCount * sizeof(LPVOID), &cbNeeded)) {
+        printf("EnumDeviceDrivers failed: %lu\n", GetLastError());
+        return;
+    }
+
+    driverCount = cbNeeded / sizeof(LPVOID);
     if (driverCount > MAX_MODULES) {
         driverCount = MAX_MODULES;
     }
@@ -56,7 +65,7 @@ void EnumDeviceDriversExample() {
             GetDeviceDriverFileNameA(drivers[i], driverPath, sizeof(driverPath));
             
             if (strlen(driverName) > 0) {
-                printf("0x%016p | %-30s | %s\n", 
+                printf("0x%p | %-30s | %s\n", 
                        drivers[i], 
                        driverName,
                        strlen(driverPath) > 0 ? driverPath : "N/A");
@@ -213,10 +222,14 @@ void ComprehensiveModuleAnalysis(DWORD processID) {
     
     for (DWORD i = 0; i < moduleCount && i < MAX_MODULES; i++) {
         char moduleName[MAX_NAME_LEN];
-        char baseName[MAX_NAME_LEN];
+        char baseName[MAX_NAME_LEN] = {0};
         
-        GetModuleFileNameExA(hProcess, modules[i], moduleName, sizeof(moduleName));
-        GetModuleBaseNameA(hProcess, modules[i], baseName, sizeof(baseName));
+        if (!GetModuleFileNameExA(hProcess, modules[i], moduleName, sizeof(moduleName))) {
+            strcpy_s(moduleName, sizeof(moduleName), "(unknown)");
+        }
+        if (!GetModuleBaseNameA(hProcess, modules[i], baseName, sizeof(baseName))) {
+            strcpy_s(baseName, sizeof(baseName), "(unknown)");
+        }
         
         MODULEINFO modInfo;
         if (GetModuleInformation(hProcess, modules[i], &modInfo, sizeof(modInfo))) {
