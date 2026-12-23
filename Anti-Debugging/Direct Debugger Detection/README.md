@@ -11,7 +11,7 @@ Direct debugger detection techniques explicitly check if a debugger is attached 
 | API | Sophistication | 
 |-----|---------------|
 | `IsDebuggerPresent` | Basic |
-| `CheckRemoteDebuggerPresent` | Basic |
+| `CheckRemoteDebuggerPresent` | Mentioned (used as a cross-check in OutputDebugStringA.c) |
 | `NtQueryInformationProcess` | Advanced |
 | `OutputDebugStringA` | Basic |
 
