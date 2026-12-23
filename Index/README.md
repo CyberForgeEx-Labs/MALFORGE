@@ -37,16 +37,15 @@
 
 | Technical Term                     | One-Liner Explanation                                                                                          |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **OutputDebugStringA**             | Sends a message meant for a debugger - if nothing receives it, the program can detect no debugger is attached. |
-| **SleepEx**                        | Makes the program "sleep," and debuggers slow this down, so timing differences help detect debugging.          |
+| **OutputDebugStringA**             | Sends a message meant for a debugger; if no debugger is attached the call sets ERROR_INVALID_HANDLE, while an unchanged last-error is inconclusive. |
+| **SleepEx**                        | Puts the thread into an alertable wait; returns early if an APC is delivered while sleeping.                    |
 | **IsDebuggerPresent**              | Directly checks if the current process is being debugged.                                                      |
-| **CheckRemoteDebuggerPresent**     | Checks if another debugger is attached to the process.                                                         |
 | **NtQueryInformationProcess**      | Low-level Windows call used to ask the OS if a debugger is present.                                            |
-| **GetLogicalProcessorInformation** | Reads CPU info - debuggers/VMs often report unusual values that give away analysis environments.               |
+| **GetLogicalProcessorInformation** | Reads CPU topology (cores, caches, NUMA); core counts are used as a VM heuristic.                              |
 | **CreateToolhelp32Snapshot**       | Can list processes and look for known debuggers running.                                                       |
 | **FindWindowA**                    | Searches for debugger windows (like OllyDbg or x64dbg) by their window names.                                  |
-| **ExitWindowsEx**                  | Malicious programs abuse this to shut down or log off the system if a debugger is detected.                    |
-| **CountClipboardFormats**          | Checks clipboard format count - debuggers can affect this value, revealing their presence.                     |
+| **ExitWindowsEx**                  | Sample inspects SeShutdownPrivilege read-only instead of calling ExitWindowsEx (avoids real shutdown/reboot/logoff). |
+| **CountClipboardFormats**          | Counts clipboard formats; an empty or minimal clipboard is used as a sandbox heuristic.                         |
 | **GetTickCount64**                 | Measures time passed; if stepping slows execution, it signals debugging.                                       |
 | **QueryPerformanceCounter**        | High-precision timer used to catch execution slowdowns caused by breakpoints.                                  |
 
@@ -106,7 +105,7 @@
 | **NetShareGetInfo**     | Retrieves detailed info about a specific network share. |
 | **NetShareCheck**       | Checks if a path is a valid network share.              |
 | **WNetEnumResource**    | Enumerates network resources (shares, servers, etc.).   |
-| **WNetAddConnection2A** | Connects to a network share using credentials.          |
+| **WNetAddConnection2A** | Connects to a network share (demonstrated offline; not called). |
 | **GetAdaptersInfo**     | Lists local network adapters and their settings.        |
 | **GetIpNetTable**       | Gets the system's ARP table (IP ↔ MAC mapping).         |
 
@@ -164,7 +163,7 @@
 | **GetCurrentThread**             | Returns a pseudo-handle for the calling thread.          |
 | **GetCurrentThreadId**           | Gets the thread ID of the current thread.                |
 | **GetThreadId**                  | Retrieves the ID of any thread via its handle.           |
-| **GetThreadInformation**         | Gets detailed info about a thread (state, timing, etc.). |
+| **GetThreadInformation**         | Reads thread information classes (memory priority, power throttling); base priority via GetThreadPriority. |
 
 #### User / Account Enumeration
 
@@ -227,7 +226,7 @@
 | **GetProcessHeap**  | Returns a handle to the default process heap.         |
 | **GetProcessHeaps** | Lists all heaps currently allocated by a process.     |
 | **RtlCreateHeap**   | Native API used to create a heap structure directly.  |
-| **GlobalAlloc**     | Legacy function that allocates global memory blocks.  |
+| **GlobalAlloc**     | Legacy heap allocation wrapper; process-local, not shared memory. |
 
 
 #### Memory Copy Operations
@@ -249,7 +248,6 @@
 | **VirtualAllocExNuma**      | Allocates memory on a specific NUMA node.                     |
 | **NtAllocateVirtualMemory** | Native API to reserve or commit virtual memory.               |
 | **NtProtectVirtualMemory**  | Native call to modify memory protection attributes.           |
-| **NtReadVirtualMemoryEx**   | Reads memory from a process using extended native parameters. |
 | **NtWriteVirtualMemory**    | Writes data into a process's virtual memory via native API.   |
 
 #### Object Duplication
@@ -466,7 +464,7 @@
 | Technical Term        | One-Liner Explanation                                             |
 | --------------------- | ----------------------------------------------------------------- |
 | **GetAsyncKeyState**  | Checks the real-time state of a specific key asynchronously.      |
-| **GetKeyboardState**  | Retrieves the state of all virtual keys at once.                  |
+| **GetKeyboardState**  | Retrieves the state of all virtual keys for the calling thread's message queue. |
 | **GetKeyState**       | Retrieves the toggle or press state of a specific key.            |
 | **GetKeyNameTextA**   | Converts a virtual key scan code into a readable key name.        |
 | **MapVirtualKeyA**    | Translates virtual-key codes into scan codes or character values. |
