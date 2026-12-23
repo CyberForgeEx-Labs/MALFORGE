@@ -45,10 +45,14 @@ void GetFileEncryptionStatus(const char* filename) {
     if (FileEncryptionStatusA(filename, &status)) {
         printf("[+] File encryption status for %s:\n", filename);
         
-        if (status & FILE_ENCRYPTABLE) {
+        // FILE_ENCRYPTABLE is 0 and FILE_IS_ENCRYPTED is 1: these are not bit
+        // flags. Read them as the documented constants.
+        if (status == FILE_ENCRYPTABLE) {
             printf("  - File is encryptable\n");
+        } else if (status == FILE_IS_ENCRYPTED) {
+            printf("  - File is already encrypted\n");
         } else {
-            printf("  - File is NOT encryptable\n");
+            printf("  - Status code: %lu\n", status);
         }
         
         if (status & FILE_READ_ONLY) {
