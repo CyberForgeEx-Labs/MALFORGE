@@ -12,6 +12,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <tlhelp32.h>
+#include <winternl.h>
 
 // NT API definitions for NtCreateThreadEx (utilizing ntdll)
 typedef NTSTATUS(NTAPI* pNtCreateThreadEx)(
