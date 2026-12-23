@@ -17,8 +17,15 @@ typedef DWORD (WINAPI *pCreateProcessInternalW)(
     DWORD unknown2                     // Usually 0
 );
 
-int main() 
+int main(int argc, char* argv[])
 {
+    // Optional: pass the DLL to inject as argv[1]. Default is a placeholder.
+    wchar_t dllPath[MAX_PATH] = L"DLL_NAME";
+    HANDLE hProcess = NULL;
+    HANDLE hThread = NULL;
+    DWORD exitCode = 0;
+    int rc = 1;
+
     // Load kernel32.dll and get address of CreateProcessInternalW
     HMODULE hKernel32 = LoadLibrary("kernel32.dll");
     if (hKernel32 == NULL) {
@@ -67,10 +74,14 @@ int main()
     }
 
     printf("[+] Process created successfully. PID: %lu\n", pi.dwProcessId);
+    hProcess = pi.hProcess;
+    hThread = pi.hThread;
 
-    // Example: DLL Injection into the new process
-    // For demonstration, inject a DLL (e.g., "C:\\path\\to\\mydll.dll")
-    wchar_t dllPath[] = L"DLL_NAME";  // Use a real DLL path for testing.
+    if (argc > 1) {
+        MultiByteToWideChar(CP_ACP, 0, argv[1], -1, dllPath, MAX_PATH);
+    } else {
+        printf("[!] No DLL path given; using placeholder '%ls'. Pass a real DLL path as argv[1].\n", dllPath);
+    }
 
     // Allocate memory in target process for DLL path
     SIZE_T dllPathLen = (wcslen(dllPath) + 1) * sizeof(wchar_t);
@@ -99,19 +110,28 @@ int main()
 
     // Wait for injection thread to finish
     WaitForSingleObject(hRemoteThread, INFINITE);
+    if (GetExitCodeThread(hRemoteThread, &exitCode) && exitCode != 0) {
+        printf("[+] DLL injected successfully (LoadLibraryW returned non-zero).\n");
+    } else {
+        printf("[!] Remote thread finished but LoadLibraryW returned 0 (injection failed).\n");
+    }
     CloseHandle(hRemoteThread);
-
-    printf("[+] DLL injected successfully.\n");
 
     // Resume the main thread
     ResumeThread(pi.hThread);
     printf("[FINISHED] Process resumed.\n");
+    rc = 0;
 
 cleanup:
-    // Cleanup
-    CloseHandle(pi.hProcess);
-    CloseHandle(pi.hThread);
+    // Cleanup: terminate the demo process and release handles.
+    if (hProcess) {
+        TerminateProcess(hProcess, 0);
+        CloseHandle(hProcess);
+    }
+    if (hThread) {
+        CloseHandle(hThread);
+    }
     FreeLibrary(hKernel32);
 
-    return 0;
+    return rc;
 }
