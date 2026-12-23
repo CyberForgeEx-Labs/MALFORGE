@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c">Windows Message Queue APIs - Comprehensive Interception & Intelligence Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c">Windows Message Queue APIs - Comprehensive Interception & Intelligence Demonstration</a>
 </h1>
 
 ## Overview
@@ -31,7 +31,7 @@ This is the foundation of event-driven programming in Windows applications inclu
 | `TranslateMessage`       | Convert keystrokes to character messages     | Keyboard input processing                     |
 
 ---
-## 1. [GetMessageA - Blocking Message Retrieval](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L108)
+## 1. [GetMessageA - Blocking Message Retrieval](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L108)
 **Description:** Demonstrates blocking message loop - the foundation of Windows GUI applications.  
 **Key Features:**
 - Blocks execution until message arrives in queue
@@ -53,7 +53,7 @@ This is the foundation of event-driven programming in Windows applications inclu
 - Synchronous message processing
 
 ---
-## 2. [PeekMessageA - Non-Blocking Message Checking](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L151)
+## 2. [PeekMessageA - Non-Blocking Message Checking](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L151)
 **Description:** Non-blocking message queue inspection allowing continuous processing.  
 **Key Features:**
 - Returns immediately with TRUE/FALSE (message available)
@@ -73,7 +73,7 @@ This is the foundation of event-driven programming in Windows applications inclu
 - Performance-critical message handling
 
 ---
-## 3. [PostMessageA vs SendMessageA - Async vs Sync Comparison](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L200)
+## 3. [PostMessageA vs SendMessageA - Async vs Sync Comparison](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L200)
 **Description:** Direct comparison of asynchronous and synchronous message delivery patterns.  
 
 **PostMessageA (Asynchronous):**
@@ -95,7 +95,7 @@ This is the foundation of event-driven programming in Windows applications inclu
 - **SendMessageA**: Data queries, synchronous commands, window state changes
 
 ---
-## 4. [PostThreadMessageA - Thread-to-Thread Messaging](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L237)
+## 4. [PostThreadMessageA - Thread-to-Thread Messaging](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L237)
 **Description:** Direct messaging between threads without window handles.  
 **Key Features:**
 - Messages sent directly to thread message queue
@@ -117,7 +117,7 @@ PeekMessageA(&msg, NULL, WM_USER, WM_USER, PM_NOREMOVE);
 - Background task coordination
 
 ---
-## 5. [SendMessageCallbackA - Asynchronous Send with Callback](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L261)
+## 5. [SendMessageCallbackA - Asynchronous Send with Callback](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L261)
 **Description:** Asynchronous message sending with completion notification via callback.  
 **Key Features:**
 - Non-blocking send operation
@@ -142,7 +142,7 @@ void CALLBACK MessageCallback(
 - Event-driven architectures
 
 ---
-## 6. [SendMessageTimeoutA - Timed Synchronous Send](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L332)
+## 6. [SendMessageTimeoutA - Timed Synchronous Send](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L332)
 **Description:** Synchronous message with timeout protection to prevent indefinite blocking.  
 **Key Features:**
 - Timeout specified in milliseconds
@@ -163,7 +163,7 @@ void CALLBACK MessageCallback(
 - Network communication with timeout guarantees
 
 ---
-## 7. [SendNotifyMessageA - Fast Non-Blocking Send](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L374)
+## 7. [SendNotifyMessageA - Fast Non-Blocking Send](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L374)
 **Description:** Non-blocking send for same-thread or cross-thread communication.  
 **Key Features:**
 - Same thread: behaves like `SendMessageA`
@@ -182,7 +182,7 @@ void CALLBACK MessageCallback(
 - Event broadcasting
 
 ---
-## 8. [Message Intelligence & Traffic Analysis](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L400)
+## 8. [Message Intelligence & Traffic Analysis](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Message%20Interception%20Intelligence/Message_Interception.c#L400)
 **Description:** Comprehensive message traffic monitoring and analysis demonstration.  
 **Key Features:**
 - Intercepts all messages in queue

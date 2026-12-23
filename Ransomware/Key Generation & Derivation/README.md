@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c">Windows CryptoAPI - Key Derivation & Symmetric Encryption Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c">Windows CryptoAPI - Key Derivation & Symmetric Encryption Demonstration</a>
 </h1>
 
 ## Overview
@@ -27,7 +27,7 @@ This is the foundation of secure data protection in many Windows software produc
 | `CryptGetHashParam`   | Retrieve hash properties and value           | Verify hash algorithm and output              |
 
 ---
-## 1. [CryptAcquireContext](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L31)
+## 1. [CryptAcquireContext](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L31)
 **Description:** Acquires a handle to a cryptographic service provider (CSP).  
 **Key Features:**
 - Uses modern `PROV_RSA_AES` with `MS_ENH_RSA_AES_PROV`
@@ -39,7 +39,7 @@ This is the foundation of secure data protection in many Windows software produc
 - Enables access to high-quality RNG and encryption primitives
 
 ---
-## 2. [CryptGenRandom & Random Session Key Generation](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L41)
+## 2. [CryptGenRandom & Random Session Key Generation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L41)
 **Description:** Fills a buffer with cryptographically secure random bytes.  
 **Key Features:**
 - Used to generate IVs, salts, and random session keys
@@ -52,7 +52,7 @@ This is the foundation of secure data protection in many Windows software produc
 - Generating ephemeral encryption keys
 
 ---
-## 3. [CryptDeriveKey - Password-Based AES-256 Key Derivation](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L66)
+## 3. [CryptDeriveKey - Password-Based AES-256 Key Derivation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L66)
 **Description:** Derives a symmetric key from hashed password data.  
 **Key Features:**
 - Uses SHA-256 hash of password as key material
@@ -65,7 +65,7 @@ This is the foundation of secure data protection in many Windows software produc
 - Simple password-protected archives
 
 ---
-## 4. [CryptSetKeyParam - Configuring AES Encryption](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L114)
+## 4. [CryptSetKeyParam - Configuring AES Encryption](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L114)
 **Description:** Sets operational parameters on a key object.  
 **Demonstrated Settings:**
 - `KP_MODE` → `CRYPT_MODE_CBC` (Cipher Block Chaining)
@@ -77,7 +77,7 @@ This is the foundation of secure data protection in many Windows software produc
 - Full control over cipher behavior
 
 ---
-## 5. [CryptEncrypt - Performing AES Encryption](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L154)
+## 5. [CryptEncrypt - Performing AES Encryption](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Key%20Generation%20%26%20Derivation/Key_generate_deriviate.c#L154)
 **Description:** Encrypts data in-place using the configured key.  
 **Key Features:**
 - Final block handling with `TRUE` parameter

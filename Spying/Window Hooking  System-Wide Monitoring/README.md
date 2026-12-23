@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c">Windows System-Wide Input & Window Event Monitor Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c">Windows System-Wide Input & Window Event Monitor Demonstration</a>
 </h1>
 
 ## Overview
@@ -25,7 +25,7 @@ All techniques shown are used daily in legitimate commercial software (e.g., Res
 | WinEvent Hooks              | `SetWinEventHook()`              | System-wide        | No                | Accessibility tools, window tracking |
 
 ---
-### [WH_KEYBOARD_LL – True System-Wide Keyboard Monitoring (No DLL Injection)](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c#L47)
+### [WH_KEYBOARD_LL – True System-Wide Keyboard Monitoring (No DLL Injection)](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c#L47)
 
 **Clean method** for global keyboard capture on Windows.
 
@@ -40,7 +40,7 @@ All techniques shown are used daily in legitimate commercial software (e.g., Res
 - Secret exit combo: **Ctrl+Alt+S** (blocks propagation)
 
 ---
-### [WH_GETMESSAGE Hook – Message Queue Inspection](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c#L89)
+### [WH_GETMESSAGE Hook – Message Queue Inspection](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c#L89)
 
 Demonstrates intercepting posted Windows messages in the current thread.
 
@@ -53,7 +53,7 @@ Demonstrates intercepting posted Windows messages in the current thread.
 > Note: For system-wide WH_GETMESSAGE, a DLL would be needed this demo shows the thread-local version.
 
 ---
-### [WinEvent Hooks – Accessibility & Shell Event Monitoring](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c#L130)
+### [WinEvent Hooks – Accessibility & Shell Event Monitoring](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/Window_Hooking.c#L130)
 
 Uses the Accessibility subsystem (used by screen readers like NVDA, JAWS, Narrator).
 
@@ -109,7 +109,7 @@ gcc Window_Hooking.c -o hook_monitor.exe -luser32 -lpsapi -ladvapi32
 - OR press **Enter** in the console window
 
 ---
-## [Sample Log Output (`hook_monitor.log`)](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/hook_monitor.log)
+## [Sample Log Output (`hook_monitor.log`)](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20Hooking%20%20System-Wide%20Monitoring/hook_monitor.log)
 ---
 ## Technical Notes
 

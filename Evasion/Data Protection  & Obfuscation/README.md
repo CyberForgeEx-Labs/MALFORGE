@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c">Data Protection APIs Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c">Data Protection APIs Demonstration</a>
 </h1>
 
 ## Overview
@@ -22,7 +22,7 @@ Purely **educational and research-oriented** — intended for defensive security
 | `UuidFromStringA`      | Convert UUID string → binary UUID structure        | Basic          | Parse campaign/implant IDs, mutex names, registry keys             |
 | `UuidCreate` + `UuidToStringA` | Generate new random UUIDs                  | Basic          | Create unique identifiers per victim, mutexes, file names          |
 ---
-## 1. [CryptProtectData / CryptUnprotectData](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c#L20)
+## 1. [CryptProtectData / CryptUnprotectData](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c#L20)
 ### Description
 Encrypts and decrypts arbitrary data using the Windows Data Protection API. The encryption key is derived from the user's login credentials (or machine credentials when `CRYPTPROTECT_LOCAL_MACHINE` is used).
 
@@ -38,7 +38,7 @@ Encrypts and decrypts arbitrary data using the Windows Data Protection API. The 
 - Persist data that survives reboots but remains protected
 
 ---
-## 2. [UuidFromStringA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c#L62)
+## 2. [UuidFromStringA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c#L62)
 ### Description
 Converts a standard UUID string (e.g., `550e8400-e29b-41d4-a716-446655440000`) into its binary `UUID` structure representation.
 
@@ -48,7 +48,7 @@ Converts a standard UUID string (e.g., `550e8400-e29b-41d4-a716-446655440000`) i
 - Validate configuration blocks
 
 ---
-## 3. [UuidCreate + UuidToStringA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c#L94)
+## 3. [UuidCreate + UuidToStringA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Data%20Protection%20%20%26%20Obfuscation/Data_Protection_OBF.c#L94)
 ### Description
 Generates a new cryptographically random UUID (v4-like) and converts it back to string form.
 

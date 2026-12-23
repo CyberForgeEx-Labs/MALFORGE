@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c">Windows Window & Focus Tracking - Active Window Monitoring Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c">Windows Window & Focus Tracking - Active Window Monitoring Demonstration</a>
 </h1>
 
 ## Overview
@@ -31,7 +31,7 @@ This is the foundation of window focus management in many Windows productivity a
 | `GetKeyState`             | Query keyboard key state                     | Shared input state verification               |
 
 ---
-## 1. [GetForegroundWindow - Active Window Monitoring](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L30)
+## 1. [GetForegroundWindow - Active Window Monitoring](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L30)
 **Description:** Continuously monitors and detects active window changes in real-time.  
 **Key Features:**
 - 100ms polling interval for responsive detection
@@ -47,7 +47,7 @@ This is the foundation of window focus management in many Windows productivity a
 - Context-aware automation tools
 
 ---
-## 2. [AttachThreadInput - Thread Input Queue Sharing](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L62)
+## 2. [AttachThreadInput - Thread Input Queue Sharing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L62)
 **Description:** Demonstrates thread input attachment for synchronized input processing.  
 **Key Features:**
 - Attaches current thread to foreground window's input queue
@@ -63,7 +63,7 @@ This is the foundation of window focus management in many Windows productivity a
 - Accessibility tool development
 
 ---
-## 3. [Focus Change Detection](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L115)
+## 3. [Focus Change Detection](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L115)
 **Description:** High-frequency focus change detection with detailed event logging.  
 **Key Features:**
 - 50ms polling for rapid focus switch detection
@@ -79,7 +79,7 @@ This is the foundation of window focus management in many Windows productivity a
 - Multitasking behavior analysis
 
 ---
-## 4. [Monitor Specific Window - Target Tracking](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L149)
+## 4. [Monitor Specific Window - Target Tracking](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Window%20%26%20Focus%20Tracking/Windows_Focus_Tracking.c#L149)
 **Description:** Monitors focus state of a user-specified window with usage statistics.  
 **Key Features:**
 - Interactive window selection by partial title match

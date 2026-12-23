@@ -13,7 +13,7 @@ Behavioral anti-debug techniques exploit unusual API usage patterns to detect an
 
 ---
 
-## 1. [ExitWindowsEx](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/System%20State%20Detection/ExitWindowsEx.c)
+## 1. [ExitWindowsEx](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/System%20State%20Detection/ExitWindowsEx.c)
 
 ### Description
 System shutdown behavior detection technique that analyzes how the operating system responds to shutdown, reboot, and logoff requests. This API reveals whether the process is running in a restricted analysis environment by examining the specific error codes and behavioral responses.
@@ -38,7 +38,7 @@ A real detection heuristic based on `ExitWindowsEx` would have to inspect `GetLa
 
 ---
 
-## 2. [CountClipboardFormats](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/System%20State%20Detection/CountClipboardFormats.c)
+## 2. [CountClipboardFormats](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/System%20State%20Detection/CountClipboardFormats.c)
 
 ### Description
 System state analysis technique that examines clipboard format diversity to identify analysis environments and sandboxes. By counting the number of clipboard data formats available, this method reveals whether the system is genuinely interactive or running in a minimal automated analysis environment.

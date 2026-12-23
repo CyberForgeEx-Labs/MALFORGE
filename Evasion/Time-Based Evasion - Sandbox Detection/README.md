@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c">Time-Based Evasion & Sandbox Detection Techniques</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c">Time-Based Evasion & Sandbox Detection Techniques</a>
 </h1>
 
 ## Overview
@@ -20,7 +20,7 @@ Purely **educational and research-oriented** — shows how attackers detect virt
 | `timeGetTime`              | Busy-loop timing via multimedia timer        | Basic          | Low-Medium               |
 
 ---
-## 1. [NtDelayExecution](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L31)
+## 1. [NtDelayExecution](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L31)
 ### Description
 Native API from `ntdll.dll` that provides precise sleep functionality with 100ns resolution. Preferred by malware because it bypasses most user-mode API hooks and is rarely intercepted by EDRs in stealth mode.
 ### Key Features
@@ -34,7 +34,7 @@ Native API from `ntdll.dll` that provides precise sleep functionality with 100ns
 
 
 ---
-## 2. [SetWaitableTimer / CreateWaitableTimer](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L45)
+## 2. [SetWaitableTimer / CreateWaitableTimer](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L45)
 ### Description
 Creates a kernel-level waitable timer object that can trigger after a specified delay. When used with `WaitForSingleObject`, it causes the thread to enter a wait state — many sandboxes skip or accelerate this.
 ### Key Features
@@ -48,7 +48,7 @@ Creates a kernel-level waitable timer object that can trigger after a specified 
 
 
 ---
-## 3. [CreateTimerQueueTimer](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L59)
+## 3. [CreateTimerQueueTimer](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L59)
 ### Description
 Creates a timer using the Thread Pool API. Executes callback in a worker thread after delay. Less monitored than `Sleep()` and harder to hook globally.
 ### Key Features
@@ -62,7 +62,7 @@ Creates a timer using the Thread Pool API. Executes callback in a worker thread 
 
 
 ---
-## 4. [SetTimer + Message Pump](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L73)
+## 4. [SetTimer + Message Pump](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L73)
 ### Description
 Legacy window timer that sends `WM_TIMER` messages. Requires a message loop. Often ignored by basic hooks and used to detect GUI-less environments (common in sandboxes).
 ### Key Features
@@ -75,7 +75,7 @@ Legacy window timer that sends `WM_TIMER` messages. Requires a message loop. Oft
 
 
 ---
-## 5. [select() Winsock Timeout](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L90)
+## 5. [select() Winsock Timeout](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L90)
 ### Description
 Uses BSD-style `select()` with a timeout to implement delay. Even with no sockets, it causes a real kernel wait. Common in network-aware malware.
 ### Key Features
@@ -88,7 +88,7 @@ Uses BSD-style `select()` with a timeout to implement delay. Even with no socket
 
 
 ---
-## 6. [IcmpSendEcho (Ping)](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L104)
+## 6. [IcmpSendEcho (Ping)](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L104)
 ### Description
 Sends an ICMP echo request and waits for reply (or timeout). Sandboxes often block outbound ICMP or have no route to 8.8.8.8 — causing instant timeout or failure.
 ### Key Features
@@ -102,7 +102,7 @@ Sends an ICMP echo request and waits for reply (or timeout). Sandboxes often blo
 
 
 ---
-## 7. [timeGetTime Busy Loop](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L120)
+## 7. [timeGetTime Busy Loop](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Time-Based%20Evasion%20-%20Sandbox%20Detection/Time_Based_Sandbox_Detection.c#L120)
 ### Description
 Uses multimedia timer to implement a CPU-burning busy wait. Some sandboxes detect and flag high CPU usage over time.
 ### Key Features

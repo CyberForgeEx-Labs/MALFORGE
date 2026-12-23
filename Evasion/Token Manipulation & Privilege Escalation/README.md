@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c">Windows Token Manipulation & Privilege Privilege Escalation APIs Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c">Windows Token Manipulation & Privilege Privilege Escalation APIs Demonstration</a>
 </h1>
 
 ## Overview
@@ -19,7 +19,7 @@ This program demonstrates advanced Windows security token manipulation and privi
 | `RevertToSelf`                 | Ends impersonation and restores original context | Intermediate   |
 
 ---
-## 1. [OpenProcessToken / GetTokenInformation](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L67)
+## 1. [OpenProcessToken / GetTokenInformation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L67)
 ### Description
 Opens the access token associated with a process or thread and retrieves detailed information including the current user (SID), token type, impersonation level, and all assigned privileges with their enabled/disabled status.
 ### Key Features
@@ -35,7 +35,7 @@ Opens the access token associated with a process or thread and retrieves detaile
 - Token forensics
 
 ---
-## 2. [AdjustTokenPrivileges + EnablePrivilege](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L27)
+## 2. [AdjustTokenPrivileges + EnablePrivilege](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L27)
 ### Description
 Enables or disables specific privileges (e.g., `SeDebugPrivilege`, `SeImpersonatePrivilege`) in the current process token. Requires ownership of the token and the privilege to be present (even if disabled by default).
 ### Key Features
@@ -51,7 +51,7 @@ Enables or disables specific privileges (e.g., `SeDebugPrivilege`, `SeImpersonat
 
 
 ---
-## 3. [DuplicateTokenEx + ImpersonateLoggedOnUser](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L234)
+## 3. [DuplicateTokenEx + ImpersonateLoggedOnUser](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L234)
 ### Description
 Duplicates an existing token (primary or impersonation) into a new impersonation token and assigns it to the current thread using `ImpersonateLoggedOnUser`. Allows a thread to temporarily act on behalf of another user.
 ### Key Features
@@ -66,7 +66,7 @@ Duplicates an existing token (primary or impersonation) into a new impersonation
 - Token theft research (educational)
 
 ---
-## 4. [ImpersonateLoggedOnUser via System Process Token](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L126)
+## 4. [ImpersonateLoggedOnUser via System Process Token](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L126)
 ### Description
 Attempts to open a token from a high-privilege system process (`lsass.exe`, `winlogon.exe`, `services.exe`) and impersonate it. Demonstrates real-world token impersonation attacks (e.g., incognito, token stealing) in a controlled, educational context.
 ### Key Features
@@ -81,7 +81,7 @@ Attempts to open a token from a high-privilege system process (`lsass.exe`, `win
 - Understanding "pass-the-token" attacks
 
 ---
-## 5. [Security Context Analysis](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L298)
+## 5. [Security Context Analysis](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Token%20Manipulation%20%26%20Privilege%20Escalation/Token_Manipulation_Escalation.c#L298)
 ### Description
 Compares process token vs thread token to determine if impersonation is active. Shows how Windows distinguishes between primary identity (process) and effective identity (thread during impersonation).
 ### Key Features

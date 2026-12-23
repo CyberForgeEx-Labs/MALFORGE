@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c">Windows Process Creation & DLL Injection APIs Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c">Windows Process Creation & DLL Injection APIs Demonstration</a>
 </h1>
 
 ## Overview
@@ -19,7 +19,7 @@ This program demonstrates advanced Windows process creation and DLL injection te
 | `WaitForSingleObject`          | Synchronizes thread completion               | Intermediate   |
 
 ---
-## 1. [CreateProcessInternalW (Undocumented API)](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L48)
+## 1. [CreateProcessInternalW (Undocumented API)](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L48)
 ### Description
 Uses the undocumented `CreateProcessInternalW` function from kernel32.dll to create a new process in a suspended state. This API provides lower-level control than the standard `CreateProcess` family and is used internally by Windows. The process is created suspended to allow pre-execution modification (DLL injection).
 ### Key Features
@@ -35,7 +35,7 @@ Uses the undocumented `CreateProcessInternalW` function from kernel32.dll to cre
 - Malware behavior analysis (defensive)
 
 ---
-## 2. [VirtualAllocEx + WriteProcessMemory](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L77)
+## 2. [VirtualAllocEx + WriteProcessMemory](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L77)
 ### Description
 Allocates memory in the target process's address space using `VirtualAllocEx` and writes the DLL path into that allocated region using `WriteProcessMemory`. This establishes the payload location for subsequent injection.
 ### Key Features
@@ -51,7 +51,7 @@ Allocates memory in the target process's address space using `VirtualAllocEx` an
 - Security tool development
 
 ---
-## 3. [CreateRemoteThread + LoadLibraryW](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L23)
+## 3. [CreateRemoteThread + LoadLibraryW](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L23)
 ### Description
 Creates a new thread in the remote process that executes `LoadLibraryW` with the injected DLL path as the parameter. This is the classic DLL injection technique, forcing the target process to load arbitrary code.
 ### Key Features
@@ -67,7 +67,7 @@ Creates a new thread in the remote process that executes `LoadLibraryW` with the
 - Understanding injection detection mechanisms
 
 ---
-## 4. [Dynamic API Resolution](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L29)
+## 4. [Dynamic API Resolution](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L29)
 ### Description
 Dynamically resolves the undocumented `CreateProcessInternalW` function address using `GetProcAddress`. Demonstrates runtime API discovery, a common technique in both legitimate software and malware.
 ### Key Features
@@ -82,7 +82,7 @@ Dynamically resolves the undocumented `CreateProcessInternalW` function address 
 - Dynamic instrumentation frameworks
 
 ---
-## 5. [Process Suspension & Resumption](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L107)
+## 5. [Process Suspension & Resumption](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Process%20Creation%20%26%20Injection/Process_Creation_Injection.c#L107)
 ### Description
 Creates the target process in a suspended state, performs injection operations, then resumes the main thread using `ResumeThread`. This ensures the DLL is loaded before the process executes its normal code path.
 ### Key Features

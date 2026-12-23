@@ -14,7 +14,7 @@ Timing-based anti-debug techniques exploit the fundamental difference in code ex
 
 ---
 
-## 1. [GetTickCount / GetTickCount64](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Timing-Based%20Detection/GetTickCount_GetTickCount64.c)
+## 1. [GetTickCount / GetTickCount64](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Timing-Based%20Detection/GetTickCount_GetTickCount64.c)
 
 ### Description
 The most widely-deployed timing-based anti-debug technique that measures millisecond-precision elapsed time during code execution. By calculating the duration required for fast operations, this method detects the artificial delays introduced by debugger instrumentation, breakpoints, and single-stepping.
@@ -47,7 +47,7 @@ The most widely-deployed timing-based anti-debug technique that measures millise
 
 ---
 
-## 2. [QueryPerformanceCounter](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Timing-Based%20Detection/QueryPerformanceCounter.c)
+## 2. [QueryPerformanceCounter](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Timing-Based%20Detection/QueryPerformanceCounter.c)
 
 ### Description
 High-precision microsecond-level timing analysis that detects single-stepping and fine-grained debugger instrumentation. This advanced technique provides sub-millisecond timing resolution, catching debuggers that attempt to minimize delay through sophisticated stepping algorithms or breakpoint optimization.

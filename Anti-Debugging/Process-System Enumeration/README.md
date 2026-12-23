@@ -13,7 +13,7 @@ Process and system enumeration techniques detect debugging tools and analysis pr
 
 ---
 
-## 1. [CreateToolhelp32Snapshot](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Process-System%20Enumeration/CreateToolhelp32Snapshot.c)
+## 1. [CreateToolhelp32Snapshot](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Process-System%20Enumeration/CreateToolhelp32Snapshot.c)
 
 ### Description
 The most powerful and widely adopted process enumeration technique. Takes a snapshot of all running processes and searches for known debugger, disassembler, and analysis tool executables by name.
@@ -93,7 +93,7 @@ The API creates a snapshot of all running processes and enables iteration throug
 
 ---
 
-## 2. [FindWindowA](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Process-System%20Enumeration/FindWindowA.c)
+## 2. [FindWindowA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Process-System%20Enumeration/FindWindowA.c)
 
 ### Description
 Window-based detection technique that searches for debugger and analysis tool windows by their class names or window titles. Provides GUI-level detection complementing process enumeration.

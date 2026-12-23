@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c">Windows Cryptographic Encoding/Decoding Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c">Windows Cryptographic Encoding/Decoding Demonstration</a>
 </h1>
 
 ## Overview
@@ -22,7 +22,7 @@ This is the exact methodology used by Windows applications for encoding binary d
 | `CryptStringToBinary`  | Convert encoded string back to binary        | Decode Base64/Hex data to original bytes      |
 
 ---
-## 1. [Base64 Encoding/Decoding](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c#L19)
+## 1. [Base64 Encoding/Decoding](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c#L19)
 **Description:** Demonstrates complete Base64 encode and decode cycle with verification.  
 **Key Features:**
 - Two-pass approach: size query then actual conversion
@@ -37,7 +37,7 @@ This is the exact methodology used by Windows applications for encoding binary d
 - Certificate and key encoding (PEM format)
 
 ---
-## 2. [Hexadecimal Encoding/Decoding](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c#L102)
+## 2. [Hexadecimal Encoding/Decoding](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c#L102)
 **Description:** Demonstrates raw hexadecimal encoding and decoding operations.  
 **Key Features:**
 - `CRYPT_STRING_HEXRAW` for compact hex output
@@ -52,7 +52,7 @@ This is the exact methodology used by Windows applications for encoding binary d
 - Registry binary value representation
 
 ---
-## 3. [Multiple Encoding Formats Comparison](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c#L169)
+## 3. [Multiple Encoding Formats Comparison](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Encoding%20%26%20Decoding/Encoding_Decoding.c#L169)
 **Description:** Side-by-side comparison of all available encoding formats.  
 **Key Features:**
 - Demonstrates five different encoding styles

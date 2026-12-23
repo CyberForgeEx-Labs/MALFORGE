@@ -14,7 +14,7 @@ Behavioral anti-debug techniques exploit unusual API usage patterns to trigger d
 
 ---
 
-## 1. [OutputDebugStringA](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Behavioral%20Anti-Debug/OutputDebugStringA.c)
+## 1. [OutputDebugStringA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Behavioral%20Anti-Debug/OutputDebugStringA.c)
 
 ### Description
 The most popular exception-based anti-debug technique. Behaves differently when a debugger is present by handling exceptions in a debugger-specific manner.
@@ -39,7 +39,7 @@ The API sets `GetLastError()` differently based on debugger presence, enabling r
 
 ---
 
-## 2. [Sleep / SleepEx](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Behavioral%20Anti-Debug/Sleep_SleepEx.c)
+## 2. [Sleep / SleepEx](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Behavioral%20Anti-Debug/Sleep_SleepEx.c)
 
 ### Description
 Time-based and behavioural anti-analysis technique that introduces deliberate delays to frustrate manual debugging and dynamic analysis.

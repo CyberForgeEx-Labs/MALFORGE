@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c">UI-Based Evasion – CreateWindowEx & RegisterHotKey API Demonstration.</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c">UI-Based Evasion – CreateWindowEx & RegisterHotKey API Demonstration.</a>
 </h1>
 
 ## Overview
@@ -25,11 +25,11 @@ Purely **educational & research-oriented** essential knowledge for malware analy
 
 ---
 ### Execution Screenshot (Real System)
-![Program Execution Screenshot](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/demo.png)  
+![Program Execution Screenshot](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/demo.png)  
 *Window appears with instructions. Press Ctrl+Alt+H → Help dialog appears. Ctrl+Alt+E → Clean exit.*
 
 ---
-## 1. [CreateWindowExA + Message Pump](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c#L12)
+## 1. [CreateWindowExA + Message Pump](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c#L12)
 ### Description
 Creates a fully functional overlapped window with `WS_OVERLAPPEDWINDOW`. Requires a real user desktop session.
 ### Key Features
@@ -42,7 +42,7 @@ Creates a fully functional overlapped window with `WS_OVERLAPPEDWINDOW`. Require
 - GUI-based C2 triggers
 
 ---
-## 2. [RegisterHotKey + WM_HOTKEY](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c#L57)
+## 2. [RegisterHotKey + WM_HOTKEY](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c#L57)
 ### Description
 Registers **system-wide** hotkeys that work even when the window is minimized or not focused.
 ### Key Features
@@ -55,7 +55,7 @@ Registers **system-wide** hotkeys that work even when the window is minimized or
 - Used by Smokeloader, Qakbot, AsyncRAT, etc.
 
 ---
-## 3. [Clean UnregisterHotKey on Exit](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c#L94)
+## 3. [Clean UnregisterHotKey on Exit](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/UI-Based%20Evasion/UI_Based_Evasion_APIs.c#L94)
 Proper cleanup prevents resource leaks and suspicious lingering hotkeys — professional malware behavior.
 
 ---

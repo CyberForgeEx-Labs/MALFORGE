@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Dynamic%20Code%20Loading%20%26%20Execution/Dynamic_Code_Loading.c">Dynamic Code Loading APIs Demonstration.</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Dynamic%20Code%20Loading%20%26%20Execution/Dynamic_Code_Loading.c">Dynamic Code Loading APIs Demonstration.</a>
 </h1>
 
 ## Overview
@@ -19,7 +19,7 @@ For **educational purposes, authorized penetration testing, red teaming, malware
 | `LockResource`       | Obtain direct pointer to resource data           | Advanced       |
 
 ---
-## 1. [FindResource + LoadResource + LockResource](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Dynamic%20Code%20Loading%20%26%20Execution/Dynamic_Code_Loading.c#L4)  
+## 1. [FindResource + LoadResource + LockResource](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Dynamic%20Code%20Loading%20%26%20Execution/Dynamic_Code_Loading.c#L4)  
 ### Description
 Locates a resource (e.g., `RT_RCDATA`, `RT_BITMAP`, custom type) embedded in the current executable, loads it into memory, and locks it to obtain a raw pointer to the data – without ever writing to disk.
 ### Key Features
@@ -35,7 +35,7 @@ Locates a resource (e.g., `RT_RCDATA`, `RT_BITMAP`, custom type) embedded in the
 - Anti-forensics (no secondary stage file)
 
 ---
-## [2. Resource Embedding Example (.rc file)](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Dynamic%20Code%20Loading%20%26%20Execution/resources.rc)
+## [2. Resource Embedding Example (.rc file)](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Dynamic%20Code%20Loading%20%26%20Execution/resources.rc)
 To embed data, create a resource script (`resources.rc`):
 ```rc
 101 RCDATA "payload.bin"

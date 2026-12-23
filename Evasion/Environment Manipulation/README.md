@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c">Windows Environment Manipulation & Locale Fingerprinting</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c">Windows Environment Manipulation & Locale Fingerprinting</a>
 </h1>
 
 ## Overview
@@ -25,7 +25,7 @@ Purely **educational and research-oriented** — intended for defensive security
 | `GetSystemDefaultLCID`         | Retrieve current system default locale ID    | Basic          | Fingerprint OS region settings            |
 
 ---
-## 1. [GetEnvironmentVariableA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L44)
+## 1. [GetEnvironmentVariableA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L44)
 ### Description
 Retrieves the value of a specified environment variable from the current process environment block.
 ### Key Features
@@ -38,7 +38,7 @@ Retrieves the value of a specified environment variable from the current process
 - Gather system context
 
 ---
-## 2. [SetEnvironmentVariableA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L66)
+## 2. [SetEnvironmentVariableA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L66)
 ### Description
 Creates, modifies, or deletes an environment variable in the current process. Passing `NULL` as value deletes the variable.
 ### Key Features
@@ -51,7 +51,7 @@ Creates, modifies, or deletes an environment variable in the current process. Pa
 - Communicate between stages without files
 
 ---
-## 3. [EnumSystemLocalesA + Callback](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L5)
+## 3. [EnumSystemLocalesA + Callback](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L5)
 ### Description
 Enumerates all locales supported by the system via a callback function. Many sandboxes have a reduced locale list (often <50 vs 200+ on real systems).
 ### Key Features
@@ -63,7 +63,7 @@ Enumerates all locales supported by the system via a callback function. Many san
 - Abort if locale count is suspiciously low
 
 ---
-## 4. [GetLocaleInfoA + GetSystemDefaultLCID](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L115)
+## 4. [GetLocaleInfoA + GetSystemDefaultLCID](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/Environment%20Manipulation/Environment_Manipulation.c#L115)
 ### Description
 Queries detailed information about the current or specified locale (language, country, date format, currency, etc.).
 ### Key Features

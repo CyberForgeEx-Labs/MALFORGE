@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c">Windows File Encryption (EFS) Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c">Windows File Encryption (EFS) Demonstration</a>
 </h1>
 
 ## Overview
@@ -23,7 +23,7 @@ These techniques are used in real-world applications for:
 
 ---
 
-## 1. [FileEncryptionStatusA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c#L42)
+## 1. [FileEncryptionStatusA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c#L42)
 
 **Description:** Retrieves the encryption status and capabilities of a specified file.
 
@@ -40,7 +40,7 @@ These techniques are used in real-world applications for:
 
 ---
 
-## 2. [EncryptFileA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c#L67)
+## 2. [EncryptFileA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c#L67)
 
 **Description:** Encrypts a file using the Windows Encrypting File System (EFS).
 
@@ -63,7 +63,7 @@ These techniques are used in real-world applications for:
 
 ---
 
-## 3. [DecryptFileA](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c#L107)
+## 3. [DecryptFileA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/File%20Encryption%20(High-Level)/File_Encryption.c#L107)
 
 **Description:** Decrypts an EFS-encrypted file.
 

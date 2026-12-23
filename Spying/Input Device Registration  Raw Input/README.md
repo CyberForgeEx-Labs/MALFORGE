@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c">Windows Raw Input & HotKey Monitor - Device Input Capture Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c">Windows Raw Input & HotKey Monitor - Device Input Capture Demonstration</a>
 </h1>
 
 ## Overview
@@ -29,7 +29,7 @@ This is the foundation of low-level input handling in many Windows gaming, produ
 | `RegisterClassEx`         | Register custom window class                 | Define window procedure for message handling  |
 
 ---
-## 1. [RegisterRawInputDevices - Device Registration](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L14)
+## 1. [RegisterRawInputDevices - Device Registration](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L14)
 **Description:** Registers application to receive raw input from mouse and keyboard devices system-wide.  
 **Key Features:**
 - Simultaneous registration for multiple device types
@@ -52,7 +52,7 @@ This is the foundation of low-level input handling in many Windows gaming, produ
 - Virtual machine guest tools
 
 ---
-## 2. [ProcessRawMouse - Mouse Input Processing](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L39)
+## 2. [ProcessRawMouse - Mouse Input Processing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L39)
 **Description:** Detailed processing of raw mouse input data with button state and movement tracking.  
 **Key Features:**
 - Button state detection (left, right, middle clicks)
@@ -82,7 +82,7 @@ This is the foundation of low-level input handling in many Windows gaming, produ
 - **Wheel Data:** Signed 16-bit value (positive = forward, negative = backward)
 
 ---
-## 3. [ProcessRawKeyboard - Keyboard Input Processing](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L67)
+## 3. [ProcessRawKeyboard - Keyboard Input Processing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L67)
 **Description:** Low-level keyboard input processing with virtual key and scan code extraction.  
 **Key Features:**
 - Virtual key code (VKey) identification
@@ -111,7 +111,7 @@ This is the foundation of low-level input handling in many Windows gaming, produ
 - **RI_KEY_BREAK:** Bit flag indicating key release (if set)
 
 ---
-## 4. [RegisterHotKey - Global Keyboard Shortcuts](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L91)
+## 4. [RegisterHotKey - Global Keyboard Shortcuts](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L91)
 **Description:** System-wide hotkey registration for global keyboard shortcuts.  
 **Key Features:**
 - Multiple hotkey registration support
@@ -145,7 +145,7 @@ This is the foundation of low-level input handling in many Windows gaming, produ
 - **Message:** `WM_HOTKEY` with hotkey ID in wParam
 
 ---
-## 5. [WM_INPUT Message Processing](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L106)
+## 5. [WM_INPUT Message Processing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L106)
 **Description:** Windows message handler for raw input data extraction and processing.  
 **Key Features:**
 - Two-phase data retrieval (size query, then data)
@@ -175,7 +175,7 @@ This is the foundation of low-level input handling in many Windows gaming, produ
 - Hardware testing frameworks
 
 ---
-## 6. [Hidden Window Architecture](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L182)
+## 6. [Hidden Window Architecture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Input%20Device%20Registration%20%20Raw%20Input/Input_Device_Registration.c#L182)
 **Description:** Message-only window for raw input handling without visible GUI.  
 **Key Features:**
 - Creates hidden window for message processing

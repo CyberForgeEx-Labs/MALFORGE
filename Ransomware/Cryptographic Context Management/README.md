@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c">Cryptographic Context Management Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c">Cryptographic Context Management Demonstration</a>
 </h1>
 
 ## Overview
@@ -27,7 +27,7 @@ This is the exact methodology historically used by many Windows applications for
 | `CryptDestroyKey` / `CryptDestroyHash` / `CryptReleaseContext` | Securely release cryptographic objects | Prevent resource leaks                        |
 
 ---
-## 1. [CryptAcquireContext with Keyset Fallback](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c#L37)
+## 1. [CryptAcquireContext with Keyset Fallback](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c#L37)
 **Description:** Acquires a cryptographic context with intelligent handling of missing key containers.  
 **Key Features:**
 - Uses `MS_ENH_RSA_AES_PROV` + `PROV_RSA_AES` for modern AES support
@@ -51,7 +51,7 @@ This is the exact methodology historically used by many Windows applications for
 - Simple encrypted databases
 
 ---
-## 3. [CryptEncrypt - Full In-Place Encryption](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c#L65)
+## 3. [CryptEncrypt - Full In-Place Encryption](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c#L65)
 **Description:** Encrypts data using the derived AES-256 key with automatic PKCS7 padding.  
 **Key Features:**
 - `TRUE` in final block parameter enables padding
@@ -63,7 +63,7 @@ This is the exact methodology historically used by many Windows applications for
 - Secure storage of secrets in memory or disk
 
 ---
-## 4. [CryptDecrypt - Full Decryption Cycle](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c#L18)
+## 4. [CryptDecrypt - Full Decryption Cycle](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Cryptographic%20Context%20Management/Crypto_Context.c#L18)
 **Description:** Reverses encryption and removes PKCS7 padding.  
 **Key Features:**
 - Automatically strips padding

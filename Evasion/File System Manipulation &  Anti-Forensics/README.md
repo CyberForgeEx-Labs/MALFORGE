@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c">Windows File System APIs & Timestomping Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c">Windows File System APIs & Timestomping Demonstration</a>
 </h1>
 
 ## Overview
@@ -20,7 +20,7 @@ Designed exclusively for **educational purposes, authorized penetration testing,
 | `DeleteFileA`          | Delete files (bypassing some restrictions)    | Intermediate   |
 
 ---
-## 1. [CreateFile + WriteFile](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L24)  
+## 1. [CreateFile + WriteFile](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L24)  
 ### Description
 Creates a new file with `CREATE_ALWAYS` and writes sample data. Demonstrates basic file creation used as a foundation for further manipulation.
 ### Key Features
@@ -33,7 +33,7 @@ Creates a new file with `CREATE_ALWAYS` and writes sample data. Demonstrates bas
 - Staging files in attacks
 
 ---
-## 2. [GetFileTime + SetFileTime – Timestomping](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L60)  
+## 2. [GetFileTime + SetFileTime – Timestomping](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L60)  
 ### Description
 Retrieves current Creation/Access/Modification (MACE) timestamps and overwrites all four values using `SetFileTime`. Classic **timestomping** technique to hide malicious file activity.
 ### Key Features
@@ -46,7 +46,7 @@ Retrieves current Creation/Access/Modification (MACE) timestamps and overwrites 
 - Covering tracks after file drops
 
 ---
-## 3. [SetFileAttributesA – Attribute Manipulation](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L74)  
+## 3. [SetFileAttributesA – Attribute Manipulation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L74)  
 ### Description
 Changes file attributes such as `HIDDEN`, `READONLY`, `SYSTEM`. Commonly used to conceal malicious payloads from users and basic scanners.
 ### Key Features
@@ -59,7 +59,7 @@ Changes file attributes such as `HIDDEN`, `READONLY`, `SYSTEM`. Commonly used to
 - Mimicking system files
 
 ---
-## 4. [CreateFileMappingA + MapViewOfFile](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L96)  
+## 4. [CreateFileMappingA + MapViewOfFile](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L96)  
 ### Description
 Creates a file mapping object and maps a file directly into memory. Demonstrates how malware can execute or read data without traditional file access patterns (useful for reflection or steganography).
 ### Key Features
@@ -72,7 +72,7 @@ Creates a file mapping object and maps a file directly into memory. Demonstrates
 - Covert data exfiltration channels
 
 ---
-## 5. [DeleteFileA – Cleanup](https://github.com/CyberForgeEx/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L131)  
+## 5. [DeleteFileA – Cleanup](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Evasion/File%20System%20Manipulation%20%26%20%20Anti-Forensics/File_System_manipulation.c#L131)  
 ### Description
 Removes evidence files after demonstration. Shows how attackers clean up droppers, logs, or tools post-exploitation.
 ### Key Features

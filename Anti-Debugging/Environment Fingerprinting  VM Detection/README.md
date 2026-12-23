@@ -13,7 +13,7 @@ Environment fingerprinting techniques identify sandbox, virtual machine, and ana
 
 ---
 
-## 1. [GetComputerNameA / GetUserNameA](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Environment%20Fingerprinting%20%20VM%20Detection/GetUserNameA_%26_GetComputerNameA.c)
+## 1. [GetComputerNameA / GetUserNameA](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Environment%20Fingerprinting%20%20VM%20Detection/GetUserNameA_%26_GetComputerNameA.c)
 
 ### Description
 The most widely used environment detection technique. Retrieves system and user names to identify common sandbox and analysis environment identifiers through blacklist matching.
@@ -60,7 +60,7 @@ The technique compares retrieved names against blacklists:
 
 ---
 
-## 2. [GetLogicalProcessorInformation](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Environment%20Fingerprinting%20%20VM%20Detection/GetLogicalProcessorInformation.c)
+## 2. [GetLogicalProcessorInformation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Environment%20Fingerprinting%20%20VM%20Detection/GetLogicalProcessorInformation.c)
 
 ### Description
 Hardware-based VM detection that identifies virtualized environments by analyzing CPU core counts and processor characteristics.

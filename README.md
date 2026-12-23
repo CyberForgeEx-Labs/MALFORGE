@@ -1,15 +1,15 @@
 <div align="center">
 
 <p align="center">
-    <img height="500" alt="MALFORGE" src="https://github.com/CyberForgeEx/MALFORGE/blob/main/logomf.png">
+    <img height="500" alt="MALFORGE" src="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/logomf.png">
 </p>
 
 ### Windows API Arsenal for Security Research & Malware Analysis
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)](https://www.microsoft.com/windows)
-[![Category](https://img.shields.io/badge/Category-Offensive%20%26%20Defensive-8B5CF6)](https://github.com/CyberForgeEx/MALFORGE)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-00C853)](https://github.com/CyberForgeEx/MALFORGE)
+[![Category](https://img.shields.io/badge/Category-Offensive%20%26%20Defensive-8B5CF6)](https://github.com/CyberForgeEx-Labs/MALFORGE)
+[![Status](https://img.shields.io/badge/Status-Active%20Development-00C853)](https://github.com/CyberForgeEx-Labs/MALFORGE)
 [![Language](https://img.shields.io/badge/Language-C-00599C?logo=c)](https://en.wikipedia.org/wiki/C_(programming_language))
 
 *A comprehensive collection of Windows API implementations structured by malware analysis taxonomy for security professionals, researchers and curious learners.*
@@ -20,14 +20,14 @@
 
 ## 📋 Table of Contents
 
-- [Overview](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-overview)
-- [Project Architecture](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#%EF%B8%8F-project-architecture)
-- [Getting Started](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-getting-started)
-- [Documentation](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-documentation)
-- [Security Considerations](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-security-considerations)
-- [Contributing](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-contributing)
-- [Resources](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-resources)
-- [Acknowledgments](https://github.com/CyberForgeEx/MALFORGE/blob/main/README.md#-acknowledgments)
+- [Overview](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-overview)
+- [Project Architecture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#%EF%B8%8F-project-architecture)
+- [Getting Started](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-getting-started)
+- [Documentation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-documentation)
+- [Security Considerations](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-security-considerations)
+- [Contributing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-contributing)
+- [Resources](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-resources)
+- [Acknowledgments](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-acknowledgments)
 
 ---
 
@@ -102,7 +102,7 @@ flowchart TB
 
 ```bash
 # Clone the repository
-git clone https://github.com/CyberForgeEx/MALFORGE.git
+git clone https://github.com/CyberForgeEx-Labs/MALFORGE.git
 cd MALFORGE
 ```
 
@@ -272,9 +272,9 @@ This project was inspired by the need for a centralized, well-documented referen
 **For questions, discussions, or responsible disclosure:**  
 Open an issue or contact [me](mailto:vasandilaksan@gmail.com) through mail.
 
-[![GitHub Stars](https://img.shields.io/github/stars/CyberForgeEx/MALFORGE?style=social)](https://github.com/CyberForgeEx/MALFORGE/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/CyberForgeEx/MALFORGE?style=social)](https://github.com/CyberForgeEx/MALFORGE/network/members)
-[![GitHub Watchers](https://img.shields.io/github/watchers/CyberForgeEx/MALFORGE?style=social)](https://github.com/CyberForgeEx/MALFORGE/watchers)
+[![GitHub Stars](https://img.shields.io/github/stars/CyberForgeEx-Labs/MALFORGE?style=social)](https://github.com/CyberForgeEx-Labs/MALFORGE/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/CyberForgeEx-Labs/MALFORGE?style=social)](https://github.com/CyberForgeEx-Labs/MALFORGE/network/members)
+[![GitHub Watchers](https://img.shields.io/github/watchers/CyberForgeEx-Labs/MALFORGE?style=social)](https://github.com/CyberForgeEx-Labs/MALFORGE/watchers)
 
 ---
 

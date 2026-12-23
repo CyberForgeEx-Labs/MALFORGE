@@ -17,7 +17,7 @@ Direct debugger detection techniques explicitly check if a debugger is attached 
 
 ---
 
-## 1. [IsDebuggerPresent](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Direct%20Debugger%20Detection/IsDebuggerPresent.c)
+## 1. [IsDebuggerPresent](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Direct%20Debugger%20Detection/IsDebuggerPresent.c)
 
 ### Description
 The simplest and fastest debugger detection method. Checks the `BeingDebugged` flag in the Process Environment Block (PEB).
@@ -29,7 +29,7 @@ The simplest and fastest debugger detection method. Checks the `BeingDebugged` f
 
 ---
 
-## 2. [NtQueryInformationProcess](https://github.com/CyberForgeEx/MalAPI-Arsenal/blob/main/Anti-Debugging/Direct%20Debugger%20Detection/NtQueryInformationProcess.c)
+## 2. [NtQueryInformationProcess](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Anti-Debugging/Direct%20Debugger%20Detection/NtQueryInformationProcess.c)
 
 ### Description
 A more sophisticated approach that can check multiple debug indicators through different information classes.

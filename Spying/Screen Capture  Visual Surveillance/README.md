@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c">Windows GDI Screen Capture - Device Context & BitBlt Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c">Windows GDI Screen Capture - Device Context & BitBlt Demonstration</a>
 </h1>
 
 ## Overview
@@ -29,7 +29,7 @@ This is the foundation of screen capture functionality in many Windows software 
 | `GetSystemMetrics`   | Query system display metrics                 | Get screen resolution and dimensions          |
 
 ---
-## 1. [GetDC & Full Screen Capture](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L80)
+## 1. [GetDC & Full Screen Capture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L80)
 **Description:** Captures the entire screen using device context and BitBlt operation.  
 **Key Features:**
 - Uses `GetDC(NULL)` to acquire screen device context
@@ -44,7 +44,7 @@ This is the foundation of screen capture functionality in many Windows software 
 - Desktop monitoring tools
 
 ---
-## 2. [PrintWindow - DWM-Compatible Window Capture](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L136)
+## 2. [PrintWindow - DWM-Compatible Window Capture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L136)
 **Description:** Captures active window content using modern PrintWindow API.  
 **Key Features:**
 - Compatible with Desktop Window Manager (Windows Vista+)
@@ -59,7 +59,7 @@ This is the foundation of screen capture functionality in many Windows software 
 - Documentation generation
 
 ---
-## 3. [StretchBlt - Scaled Screen Capture](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L213)
+## 3. [StretchBlt - Scaled Screen Capture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L213)
 **Description:** Captures and scales screen content to reduced dimensions.  
 **Key Features:**
 - High-quality scaling with `HALFTONE` stretch mode
@@ -74,7 +74,7 @@ This is the foundation of screen capture functionality in many Windows software 
 - Image processing pipelines
 
 ---
-## 4. [BitBlt Raster Operations](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L324)
+## 4. [BitBlt Raster Operations](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L324)
 **Description:** Demonstrates various raster operation codes (ROPs) for pixel manipulation.  
 **Demonstrated Operations:**
 - `SRCCOPY` → Direct pixel copy
@@ -91,7 +91,7 @@ This is the foundation of screen capture functionality in many Windows software 
 - Visual effects in applications
 
 ---
-## 5. [Advanced Window Capture - Screen Region Method](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L275)
+## 5. [Advanced Window Capture - Screen Region Method](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Screen%20Capture%20%20Visual%20Surveillance/Visual_Surveillance.c#L275)
 **Description:** Captures window by coordinates from screen DC.  
 **Key Features:**
 - Uses `GetWindowRect` for precise positioning

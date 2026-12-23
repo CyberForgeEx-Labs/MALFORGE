@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c">Windows Data Protection API (DPAPI) Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c">Windows Data Protection API (DPAPI) Demonstration</a>
 </h1>
 
 ## Overview
@@ -23,7 +23,7 @@ This is the exact methodology used by Windows applications including browsers, c
 | `LocalFree`          | Free DPAPI-allocated memory buffers          | Proper cleanup of encrypted/decrypted blobs   |
 
 ---
-## 1. [Basic Data Protection](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L19)
+## 1. [Basic Data Protection](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L19)
 **Description:** Demonstrates fundamental DPAPI encryption and decryption workflow.  
 **Key Features:**
 - Simple password/secret protection
@@ -37,7 +37,7 @@ This is the exact methodology used by Windows applications including browsers, c
 - Securing configuration secrets
 
 ---
-## 2. [Protection with Entropy](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L85)
+## 2. [Protection with Entropy](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L85)
 **Description:** Adds an additional entropy parameter (secondary secret) for enhanced security.  
 **Key Features:**
 - Entropy acts as application-specific salt
@@ -51,7 +51,7 @@ This is the exact methodology used by Windows applications including browsers, c
 - Preventing unauthorized decryption by other apps
 
 ---
-## 3. [Protection Scope - User vs Machine](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L169)
+## 3. [Protection Scope - User vs Machine](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L169)
 **Description:** Compares user-specific protection (default) with machine-wide protection.  
 **Key Features:**
 - Default mode: Only encrypting user can decrypt
@@ -64,7 +64,7 @@ This is the exact methodology used by Windows applications including browsers, c
 - Machine-scope: Shared service accounts, system-wide secrets
 
 ---
-## 4. [Binary Data Protection](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L243)
+## 4. [Binary Data Protection](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L243)
 **Description:** Protects raw binary data such as encryption keys or certificates.  
 **Key Features:**
 - Handles arbitrary binary blobs (not just strings)
@@ -78,7 +78,7 @@ This is the exact methodology used by Windows applications including browsers, c
 - Storing binary tokens or session data
 
 ---
-## 5. [Advanced Flags - Audit Support](https://github.com/CyberForgeEx/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L313)
+## 5. [Advanced Flags - Audit Support](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Ransomware/Data%20Protection%20API%20(DPAPI)/Data_Protection.c#L313)
 **Description:** Demonstrates DPAPI audit flag for security event logging.  
 **Key Features:**
 - `CRYPTPROTECT_AUDIT` generates Windows Security events

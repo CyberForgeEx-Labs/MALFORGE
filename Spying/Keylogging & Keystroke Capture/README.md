@@ -1,5 +1,5 @@
 <h1 align="center">
-   <a href="https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c">Windows Keyboard Input API - Comprehensive Demonstration</a>
+   <a href="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c">Windows Keyboard Input API - Comprehensive Demonstration</a>
 </h1>
 
 ## Overview
@@ -27,7 +27,7 @@ This is the foundation of keyboard input functionality in many Windows software 
 | `GetKeyboardLayout`  | Query active keyboard layout                 | Detect current input language/layout          |
 
 ---
-## 1. [GetAsyncKeyState - Real-Time Key Detection](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L6)
+## 1. [GetAsyncKeyState - Real-Time Key Detection](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L6)
 **Description:** Monitors physical keyboard state in real-time using asynchronous key state queries.  
 **Key Features:**
 - Detects key presses at hardware level (outside message queue)
@@ -42,7 +42,7 @@ This is the foundation of keyboard input functionality in many Windows software 
 - Real-time control interfaces
 
 ---
-## 2. [GetKeyboardState - Complete Keyboard Snapshot](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L39)
+## 2. [GetKeyboardState - Complete Keyboard Snapshot](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L39)
 **Description:** Captures the state of all 256 virtual keys in a single operation.  
 **Key Features:**
 - Returns complete keyboard state array
@@ -57,7 +57,7 @@ This is the foundation of keyboard input functionality in many Windows software 
 - Keyboard layout testing
 
 ---
-## 3. [GetKeyState - Toggle Key State Detection](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L113)
+## 3. [GetKeyState - Toggle Key State Detection](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L113)
 **Description:** Queries toggle state of lock keys using low-order bit detection.  
 **Key Features:**
 - Low-order bit (0x0001) indicates toggle state
@@ -72,7 +72,7 @@ This is the foundation of keyboard input functionality in many Windows software 
 - Accessibility feature detection
 
 ---
-## 4. [GetKeyNameTextA - Scan Code to Key Name Conversion](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L141)
+## 4. [GetKeyNameTextA - Scan Code to Key Name Conversion](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L141)
 **Description:** Translates hardware scan codes into human-readable key names.  
 **Key Features:**
 - Converts scan codes to localized key descriptions
@@ -93,7 +93,7 @@ This is the foundation of keyboard input functionality in many Windows software 
 - User-facing key name display
 
 ---
-## 5. [MapVirtualKeyA - Virtual Key ↔ Scan Code Mapping](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L174)
+## 5. [MapVirtualKeyA - Virtual Key ↔ Scan Code Mapping](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L174)
 **Description:** Bidirectional mapping between virtual key codes and hardware scan codes.  
 **Key Features:**
 - `MAPVK_VK_TO_VSC` (0): Virtual key → Scan code
@@ -108,7 +108,7 @@ This is the foundation of keyboard input functionality in many Windows software 
 - Input system abstraction layers
 
 ---
-## 6. [MapVirtualKeyExA - Layout-Specific Key Mapping](https://github.com/CyberForgeEx/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L196)
+## 6. [MapVirtualKeyExA - Layout-Specific Key Mapping](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/Spying/Keylogging%20%26%20Keystroke%20Capture/Keystroke_Capture.c#L196)
 **Description:** Maps keys using specific keyboard layout handles for multi-language support.  
 **Key Features:**
 - Uses `GetKeyboardLayout()` to query active layout
