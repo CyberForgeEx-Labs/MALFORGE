@@ -256,23 +256,27 @@ void Demo_MapViewOfFile(void) {
 /* 
  *  MapViewOfFile2
  * Extended version with additional process handle parameter (Windows Vista+).
+ * MapViewOfFile2 is a static inline in memoryapi.h that wraps
+ * MapViewOfFileNuma2; it is not exported by kernel32/kernelbase, so resolve
+ * MapViewOfFileNuma2 instead and pass NUMA_NO_PREFERRED_NODE.
  */
 void Demo_MapViewOfFile2(void) {
     printf("\n[+] MapViewOfFile2\n");
 
     // Check if API is available
-    HMODULE hKernel32 = GetModuleHandleA("kernel32.dll");
-    if (hKernel32 == NULL) {
-        printf("[-] Failed to get kernel32.dll handle\n");
+    HMODULE hKernelBase = GetModuleHandleA("kernelbase.dll");
+    if (hKernelBase == NULL) {
+        printf("[-] Failed to get kernelbase.dll handle\n");
         return;
     }
 
-    typedef PVOID(WINAPI* pMapViewOfFile2)(HANDLE, HANDLE, ULONG64, PVOID, SIZE_T, ULONG);
-    pMapViewOfFile2 MapViewOfFile2Ptr = (pMapViewOfFile2)GetProcAddress(hKernel32, "MapViewOfFile2");
+    typedef PVOID(WINAPI* pMapViewOfFileNuma2)(HANDLE, HANDLE, ULONG64, PVOID, SIZE_T, ULONG, ULONG, ULONG);
+    pMapViewOfFileNuma2 MapViewOfFileNuma2Ptr =
+        (pMapViewOfFileNuma2)GetProcAddress(hKernelBase, "MapViewOfFileNuma2");
 
-    if (MapViewOfFile2Ptr == NULL) {
-        printf("[-] MapViewOfFile2 not available on this system\n");
-        printf("[i] This API requires Windows Vista or later\n\n");
+    if (MapViewOfFileNuma2Ptr == NULL) {
+        printf("[-] MapViewOfFileNuma2 not available on this system\n");
+        printf("[i] This API requires Windows 10 version 1803 or later\n\n");
         return;
     }
 
@@ -284,23 +288,25 @@ void Demo_MapViewOfFile2(void) {
         return;
     }
 
-    // Map view with MapViewOfFile2
-    PVOID pView = MapViewOfFile2Ptr(
+    // Map view with MapViewOfFileNuma2 (what MapViewOfFile2 expands to)
+    PVOID pView = MapViewOfFileNuma2Ptr(
         hMapping,                  // File mapping handle
         GetCurrentProcess(),       // Process handle
-        0,                        // Offset
+        0,                        // Offset (64-bit)
         NULL,                     // Base address (auto)
         0,                        // Size (entire mapping)
-        PAGE_READWRITE            // Protection
+        MEM_RESERVE,              // Allocation type
+        PAGE_READWRITE,           // Protection
+        NUMA_NO_PREFERRED_NODE    // NUMA node
     );
 
     if (pView == NULL) {
-        printf("[-] MapViewOfFile2 failed (Error: %lu)\n", GetLastError());
+        printf("[-] MapViewOfFileNuma2 failed (Error: %lu)\n", GetLastError());
         CloseHandle(hMapping);
         return;
     }
 
-    printf("[+] MapViewOfFile2 succeeded\n");
+    printf("[+] MapViewOfFile2 (MapViewOfFileNuma2) succeeded\n");
     printf("    Base Address: 0x%p\n", pView);
     printf("    Process: Current (0x%p)\n", GetCurrentProcess());
     printf("    Size: 8192 bytes\n");
