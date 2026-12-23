@@ -1,3 +1,9 @@
+// GetThreadInformation requires Windows 8 (_WIN32_WINNT 0x0602); mingw defaults
+// to 0x0601, so raise it before any headers are pulled in.
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0602
+#endif
+
 #include <windows.h>
 #include <tlhelp32.h>
 #include <stdio.h>
@@ -33,7 +39,7 @@ void EnumerateThreadsBySnapshot(DWORD processId)
                     threadEntry.th32ThreadID,
                     threadEntry.th32OwnerProcessID,
                     threadEntry.tpBasePri,
-                    "Active");
+                    "(see GetThreadInformation)");
             }
         } while (Thread32Next(snapshot, &threadEntry));
     } else
@@ -171,11 +177,25 @@ void DemonstrateGetThreadInformation()
         {
             if (count < 3) 
             {
+                HANDLE threadHandle = OpenThread(THREAD_QUERY_INFORMATION, FALSE, threadEntry.th32ThreadID);
+                if (!threadHandle) {
+                    continue;
+                }
+
+                MEMORY_PRIORITY_INFORMATION memPrio = {0};
+                BOOL ok = GetThreadInformation(threadHandle, ThreadMemoryPriority, &memPrio, sizeof(memPrio));
+                int basePrio = GetThreadPriority(threadHandle);
                 printf("Thread ID: %lu\n", threadEntry.th32ThreadID);
-                printf("  Base Priority: %lu\n", threadEntry.tpBasePri);
                 printf("  Owner Process ID: %lu\n", threadEntry.th32OwnerProcessID);
-                printf("  Flags: %lu\n\n", threadEntry.th32ThreadID);
+                if (ok) {
+                    printf("  Memory Priority (GetThreadInformation): %lu\n", (unsigned long)memPrio.MemoryPriority);
+                } else {
+                    printf("  GetThreadInformation failed: %lu\n", GetLastError());
+                }
+                printf("  Base Priority (GetThreadPriority): %d\n", basePrio);
+                printf("  Snapshot Base Priority: %lu\n\n", threadEntry.tpBasePri);
                 count++;
+                CloseHandle(threadHandle);
             } 
             else 
             {
