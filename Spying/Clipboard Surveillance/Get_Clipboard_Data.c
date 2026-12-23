@@ -267,15 +267,19 @@ int main() {
         ShowMenu();
         
         if (scanf("%d", &choice) != 1) {
-            // Clear input buffer
-            while (getchar() != '\n');
+            // Clear input buffer; stop on EOF instead of spinning forever.
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) { }
+            if (ch == EOF) {
+                return 0;
+            }
             printf("\n[-] Invalid input! Please enter a number.\n");
             Sleep(1000);
             continue;
         }
         
         // Clear input buffer
-        while (getchar() != '\n');
+        { int ch; while ((ch = getchar()) != '\n' && ch != EOF) { } if (ch == EOF) return 0; }
         
         switch (choice) {
             case 1:
