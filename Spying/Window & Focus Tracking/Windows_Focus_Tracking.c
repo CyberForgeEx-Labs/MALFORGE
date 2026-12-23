@@ -19,7 +19,9 @@ void GetProcessName(HWND hwnd, char* procName, int maxLen) {
     
     HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, processId);
     if (hProcess) {
-        GetModuleBaseNameA(hProcess, NULL, procName, maxLen);
+        if (!GetModuleBaseNameA(hProcess, NULL, procName, maxLen)) {
+            strcpy_s(procName, maxLen, "[Unknown]");
+        }
         CloseHandle(hProcess);
     } else {
         strcpy_s(procName, maxLen, "[Unknown]");
@@ -107,7 +109,7 @@ void Demo_AttachThreadInput() {
         AttachThreadInput(currentThreadId, foregroundThreadId, FALSE);
         printf("[+] Detached successfully.\n");
     } else {
-        printf("[-] Failed to Detach (Error: %lu)\n", GetLastError());
+        printf("[-] Failed to Attach (Error: %lu)\n", GetLastError());
     }
 }
 
@@ -158,7 +160,7 @@ void Demo_MonitorSpecificWindow() {
         
         printf("\n[+] Searching for windows containing '%s'...\n", searchTitle);
         
-        HWND targetWindow = FindWindowA(NULL, NULL);
+        HWND targetWindow = GetTopWindow(NULL);
         BOOL found = FALSE;
         
         // Search through all windows.
