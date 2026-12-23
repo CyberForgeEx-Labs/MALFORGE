@@ -12,14 +12,14 @@ This API provides a unified interface for various code injection techniques comm
 
 - **APC Injection** - Asynchronous Procedure Call injection for thread hijacking
 - **Classic DLL Injection** - Traditional dynamic library injection methods
-- **DLL Loading & Module Management** - Advanced module loading and management techniques
-- **Heap Manipulation** - Heap spray and exploitation techniques
+- **DLL Loading & Module Management** - LoadLibrary / LoadLibraryEx / LdrLoadDll and module enumeration
+- **Heap Manipulation** - Private heaps, heap reallocation and legacy GlobalAlloc
 - **Memory Copy Operations** - Direct memory transfer and manipulation methods
 - **Memory Manipulation** - Low-level memory read/write operations
 - **Object Duplication & Handles** - Handle manipulation and object duplication
-- **Process Hollowing - PE Injection** - Process replacement and PE injection
+- **Process Hollowing - PE Injection** - Process creation and thread-context manipulation APIs
 - **Section - Mapping Injection** - Shared section-based injection techniques
-- **Specialized Techniques** - Advanced and hybrid injection methods
+- **Specialized Techniques** - Atom/property, locale callback, UUID and debug-API hybrids
 - **Synchronization & Waiting** - Thread synchronization and execution control
 - **Token & Privilege Manipulation** - Access token and privilege escalation
 
@@ -45,19 +45,19 @@ Injection/
 ## Core Modules
 
 ### APC Injection
-Leverages Asynchronous Procedure Calls to inject code into target process threads. Queues custom code execution in thread context for stealthy injection without creating remote threads.
+Leverages Asynchronous Procedure Calls to queue a routine on a thread (self-targeted alertable thread in this sample). Queues custom code execution in thread context without creating remote threads.
 
 ### Classic DLL Injection
-Implements traditional DLL injection using CreateRemoteThread and LoadLibrary. Forces target processes to load malicious libraries through standard Windows API calls.
+Implements traditional DLL injection using CreateRemoteThread, CreateRemoteThreadEx and NtCreateThreadEx with LoadLibrary.
 
 ### DLL Loading & Module Management
-Advanced techniques for loading modules without standard APIs. Includes reflective loading, manual mapping, and custom PE loading for evasion purposes.
+LoadLibrary/LoadLibraryExA variants, LdrLoadDll, GetModuleHandleA, GetProcAddress and module enumeration.
 
 ### Heap Manipulation
-Exploits heap structures for code injection and execution. Implements heap spraying, heap overflow exploitation, and heap-based shellcode execution techniques.
+Private heaps (HeapCreate/HeapAlloc/HeapReAlloc/GetProcessHeap/GetProcessHeaps), RtlCreateHeap and legacy GlobalAlloc.
 
 ### Memory Copy Operations
-Direct memory transfer methods including RtlMoveMemory, memcpy variants, and custom copy routines for transferring payloads into target process memory.
+Direct memory transfer methods including RtlMoveMemory, RtlCopyMemory and WriteProcessMemory demonstration.
 
 ### Memory Manipulation
 Low-level memory read, write, and protection modification techniques. Provides granular control over virtual memory in local and remote processes.
@@ -66,13 +66,13 @@ Low-level memory read, write, and protection modification techniques. Provides g
 Manipulates process and thread handles through duplication. Enables cross-process handle access and privilege inheritance for injection purposes.
 
 ### Process Hollowing - PE Injection
-Replaces legitimate process memory with malicious code. Creates suspended processes, unmaps original executable, and maps malicious PE into address space.
+Demonstrates the building blocks: CreateProcess(CREATE_SUSPENDED), Get/SetThreadContext, Suspend/ResumeThread, VirtualAllocEx/WriteProcessMemory and native NtUnmapViewOfSection/NtResumeThread/NtSuspendProcess. Full process hollowing (unmap + map PE + resume) is not performed.
 
 ### Section - Mapping Injection
 Uses shared memory sections for inter-process code injection. Maps executable sections between processes for stealthy code execution.
 
 ### Specialized Techniques
-Advanced and hybrid injection methods including atom bombing, ALPC injection, extra window memory injection, and other novel techniques.
+Atom/property (SetPropA), SetProcessDEPPolicy, EnumSystemLocalesA callback, UuidFromStringA, DebugActiveProcessStop, LocalAlloc and Toolhelp32ReadProcessMemory.
 
 ### Synchronization & Waiting
 Thread synchronization primitives and execution control mechanisms. Manages thread states, wait operations, and execution timing for injection workflows.
