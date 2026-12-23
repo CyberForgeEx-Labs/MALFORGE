@@ -25,15 +25,9 @@ System shutdown behavior detection technique that analyzes how the operating sys
 - Reliable indicator of analysis environment presence
 
 ### How It Works
-The technique attempts three different system shutdown operations and analyzes their responses:
+`ExitWindowsEx` itself is **not called** by the sample: issuing shutdown/reboot/logoff is destructive on an elevated host and must not be part of an unattended detection sample. Instead the code performs a read-only capability probe that checks whether the current token holds `SeShutdownPrivilege` via `OpenProcessToken`/`GetTokenInformation`, and reports the privilege state. The reboot and logoff probes are informational only.
 
-**Shutdown Operation**: Calls `ExitWindowsEx(EWX_SHUTDOWN | EWX_FORCE)` to initiate system shutdown. In sandboxes, this typically fails silently or returns `ERROR_FAIL_NOACTION_REBOOT`, whereas legitimate systems require proper privileges.
-
-**Reboot Operation**: Calls `ExitWindowsEx(EWX_REBOOT | EWX_FORCEIFHUNG)` to trigger reboot. Analysis environments commonly exhibit "silent failures" where the call returns FALSE with error code 0, a pattern rarely seen in legitimate systems.
-
-**Logoff Operation**: Calls `ExitWindowsEx(EWX_LOGOFF)` to log off the current user. Unexpected success in automated analysis environments indicates restricted behavioral simulation.
-
-The API sets `GetLastError()` differently based on environment type, enabling detection by analyzing error codes and call success/failure patterns.
+A real detection heuristic based on `ExitWindowsEx` would have to inspect `GetLastError()` after a deliberately failing call, which is why the original destructive approach is not used here.
 
 ### Key Advantages
 - Detects multiple environment types (sandboxes, VMs, analysis tools)
