@@ -24,9 +24,12 @@ void Demo_CreateProcessA() {
     // Create notepad in suspended state for educational purposes
     printf("[*] Creating notepad.exe in SUSPENDED state...\n");
     
+    // CreateProcess may modify the command-line buffer, so use a writable array.
+    char cmdLine[] = "notepad.exe";
+
     if (CreateProcessA(
         NULL,
-        "notepad.exe",
+        cmdLine,
         NULL,
         NULL,
         FALSE,
@@ -67,7 +70,8 @@ void Demo_GetThreadContext() {
 
     printf("[*] Creating suspended process to demonstrate GetThreadContext...\n");
     
-    if (CreateProcessA(NULL, "notepad.exe", NULL, NULL, FALSE, 
+    char cmdLine[] = "notepad.exe";
+    if (CreateProcessA(NULL, cmdLine, NULL, NULL, FALSE, 
                        CREATE_SUSPENDED, NULL, NULL, &si, &pi)) {
         
         printf("[+] Process created (PID: %lu)\n", pi.dwProcessId);
@@ -119,7 +123,8 @@ void Demo_SetThreadContext() {
 
     printf("[*] Creating suspended process...\n");
     
-    if (CreateProcessA(NULL, "notepad.exe", NULL, NULL, FALSE, 
+    char cmdLine[] = "notepad.exe";
+    if (CreateProcessA(NULL, cmdLine, NULL, NULL, FALSE, 
                        CREATE_SUSPENDED, NULL, NULL, &si, &pi)) {
         
         printf("[+] Process created (PID: %lu)\n", pi.dwProcessId);
@@ -170,7 +175,8 @@ void Demo_SuspendResumeThread() {
 
     printf("[*] Creating process in normal (running) state...\n");
     
-    if (CreateProcessA(NULL, "notepad.exe", NULL, NULL, FALSE, 
+    char cmdLine[] = "notepad.exe";
+    if (CreateProcessA(NULL, cmdLine, NULL, NULL, FALSE, 
                        0, NULL, NULL, &si, &pi)) {
         
         printf("[+] Process created and running (PID: %lu)\n", pi.dwProcessId);
@@ -223,7 +229,8 @@ void Demo_VirtualAllocEx() {
 
     printf("[*] Creating target process...\n");
     
-    if (CreateProcessA(NULL, "notepad.exe", NULL, NULL, FALSE, 
+    char cmdLine[] = "notepad.exe";
+    if (CreateProcessA(NULL, cmdLine, NULL, NULL, FALSE, 
                        CREATE_SUSPENDED, NULL, NULL, &si, &pi)) {
         
         printf("[+] Process created (PID: %lu)\n", pi.dwProcessId);
@@ -274,7 +281,8 @@ void Demo_WriteProcessMemory() {
 
     printf("[*] Creating target process...\n");
     
-    if (CreateProcessA(NULL, "notepad.exe", NULL, NULL, FALSE, 
+    char cmdLine[] = "notepad.exe";
+    if (CreateProcessA(NULL, cmdLine, NULL, NULL, FALSE, 
                        CREATE_SUSPENDED, NULL, NULL, &si, &pi)) {
         
         printf("[+] Process created (PID: %lu)\n", pi.dwProcessId);
@@ -371,7 +379,8 @@ void Demo_NativeAPIs() {
     PROCESS_INFORMATION pi = { 0 };
     si.cb = sizeof(si);
 
-    if (CreateProcessA(NULL, "notepad.exe", NULL, NULL, FALSE, 
+    char cmdLine[] = "notepad.exe";
+    if (CreateProcessA(NULL, cmdLine, NULL, NULL, FALSE, 
                        CREATE_SUSPENDED, NULL, NULL, &si, &pi)) {
         
         printf("[*] Created suspended process (PID: %lu)\n", pi.dwProcessId);
