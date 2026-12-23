@@ -6,7 +6,9 @@
 void EnableVirtualTerminalProcessing() {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     DWORD dwMode = 0;
-    GetConsoleMode(hOut, &dwMode);
+    if (!GetConsoleMode(hOut, &dwMode)) {
+        return; // output is redirected; nothing to configure
+    }
     dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING; // flipping single bit ON
     SetConsoleMode(hOut, dwMode);
 }
@@ -108,11 +110,21 @@ void DemoReadFile(const char* filename) {
     
     // Get file size
     DWORD fileSize = GetFileSize(hFile, NULL);
+    if (fileSize == INVALID_FILE_SIZE) {
+        printf("[-] GetFileSize failed! Error: %lu\n\n", GetLastError());
+        CloseHandle(hFile);
+        return;
+    }
     printf("[+] File opened successfully!\n");
     printf("    File Size: %lu bytes\n\n", fileSize);
     
     // Read file content
     char* fileBuffer = (char*)malloc(fileSize + 1);
+    if (fileBuffer == NULL) {
+        printf("[-] Out of memory allocating %lu bytes\n", fileSize + 1);
+        CloseHandle(hFile);
+        return;
+    }
     DWORD bytesRead = 0;
     
     if (ReadFile(hFile, fileBuffer, fileSize, &bytesRead, NULL)) {
@@ -189,7 +201,14 @@ void DemoVirtualQueryEx() {
         printf("\n");
         
         printf("    Protect:           0x%08lX ", mbi.Protect);
-        if (mbi.Protect & PAGE_READWRITE) printf("(PAGE_READWRITE)");
+        switch (mbi.Protect) {
+            case PAGE_READWRITE: printf("(PAGE_READWRITE)"); break;
+            case PAGE_READONLY: printf("(PAGE_READONLY)"); break;
+            case PAGE_EXECUTE_READ: printf("(PAGE_EXECUTE_READ)"); break;
+            case PAGE_EXECUTE_READWRITE: printf("(PAGE_EXECUTE_READWRITE)"); break;
+            case PAGE_NOACCESS: printf("(PAGE_NOACCESS)"); break;
+            default: break;
+        }
         printf("\n");
         
         printf("    Type:              0x%08lX ", mbi.Type);
