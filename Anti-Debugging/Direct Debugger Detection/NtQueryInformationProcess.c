@@ -67,7 +67,7 @@ void CheckDebugger_NtQueryInformationProcess() {
 
     if (status == 0 && DebugFlags == 0) {
         printf("Debugger detected via ProcessDebugFlags!\n");
-        printf("Debug Flags: 0x%p\n", DebugFlags);
+        printf("Debug Flags: 0x%lX\n", (unsigned long)DebugFlags);
         ExitProcess(1);
     }
 
