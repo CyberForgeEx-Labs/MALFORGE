@@ -184,6 +184,7 @@ void DemoWNetEnumResource() {
     LPNETRESOURCE lpnrLocal;
     DWORD cbBuffer = 16384;
     DWORD cEntries = 0xFFFFFFFF;
+    DWORD cbBufferSize = cbBuffer;
 
     // Start enumeration
     dwResult = WNetOpenEnum(
@@ -211,6 +212,7 @@ void DemoWNetEnumResource() {
     do {
         ZeroMemory(lpnrLocal, cbBuffer);
         cEntries = 0xFFFFFFFF;
+        cbBuffer = cbBufferSize; // WNetEnumResource overwrites cbBuffer with bytes used
         
         dwResult = WNetEnumResource(
             hEnum,          // Enumeration handle
@@ -247,7 +249,12 @@ void DemoWNetEnumResource() {
                 printf("\n");
             }
         } else if (dwResult != ERROR_NO_MORE_ITEMS) {
-            printf("WNetEnumResource failed with error: %lu\n", dwResult);
+            if (dwResult == ERROR_MORE_DATA) {
+                printf("[*] More network resources follow...\n");
+            } else {
+                printf("WNetEnumResource failed with error: %lu\n", dwResult);
+                break;
+            }
         }
 
     } while (dwResult != ERROR_NO_MORE_ITEMS);
@@ -262,9 +269,9 @@ void DemoWNetAddConnection() {
     printf("===============================================\n");
 
     printf("This demo shows how to connect to network resources.\n");
-    printf("Note: Requires valid network path and credentials.\n\n");
+    printf("Connecting would mutate the user's network drive map, so it is skipped.\n");
+    printf("To exercise it against an authorised share, pass a server and credentials.\n\n");
 
-    // Example connection (will likely fail without valid credentials)
     NETRESOURCE nr;
     ZeroMemory(&nr, sizeof(NETRESOURCE));
     
@@ -273,27 +280,10 @@ void DemoWNetAddConnection() {
     nr.lpRemoteName = "\\\\SERVER\\Share";
     nr.lpProvider = NULL;
 
-    printf("Attempting connection:\n");
+    printf("Example target:\n");
     printf("  Local: %s\n", nr.lpLocalName);
     printf("  Remote: %s\n", nr.lpRemoteName);
-
-    DWORD dwResult = WNetAddConnection2A(
-        &nr,            // Network resource
-        NULL,           // Password
-        NULL,           // Username
-        0               // Flags
-    );
-
-    if (dwResult == NO_ERROR) {
-        printf("  Status: Connection successful!\n");
-        
-        // Disconnect
-        WNetCancelConnection2A(nr.lpLocalName, 0, TRUE);
-        printf("  Disconnected.\n");
-    } else {
-        printf("  Status: Connection failed (error: %lu)\n", dwResult);
-        printf("  (This is expected without valid credentials)\n");
-    }
+    printf("[i] WNetAddConnection2A not called (offline demonstration only).\n");
 }
 
 // GetAdaptersInfo - Get network adapter information
@@ -313,13 +303,18 @@ void DemoGetAdaptersInfo() {
     }
 
     // Make an initial call to get the necessary size
-    if (GetAdaptersInfo(pAdapterInfo, &ulOutBufLen) == ERROR_BUFFER_OVERFLOW) {
+    DWORD dwErr = GetAdaptersInfo(pAdapterInfo, &ulOutBufLen);
+    if (dwErr == ERROR_BUFFER_OVERFLOW) {
         free(pAdapterInfo);
         pAdapterInfo = (IP_ADAPTER_INFO*)malloc(ulOutBufLen);
         if (pAdapterInfo == NULL) {
             printf("Error allocating memory\n");
             return;
         }
+    } else if (dwErr != NO_ERROR) {
+        printf("GetAdaptersInfo failed with error: %lu\n", dwErr);
+        free(pAdapterInfo);
+        return;
     }
 
     dwRetVal = GetAdaptersInfo(pAdapterInfo, &ulOutBufLen);
