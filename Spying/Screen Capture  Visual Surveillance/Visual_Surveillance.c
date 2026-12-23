@@ -24,12 +24,25 @@ void GetTimestamp(char* buffer, size_t bufferSize) {
 }
 
 // Function to save bitmap to file
+// Works even when hBitmap is still selected into a DC: GetDIBits fails on a
+// selected bitmap, so we first make an unselected copy via CopyImage.
 BOOL SaveBitmapToFile(HBITMAP hBitmap, const char* filename) {
     BITMAP bitmap;
-    GetObject(hBitmap, sizeof(BITMAP), &bitmap);
+    if (!GetObject(hBitmap, sizeof(BITMAP), &bitmap)) {
+        printf("[-] ERROR: GetObject failed (0x%08X)\n", GetLastError());
+        return FALSE;
+    }
+
+    HBITMAP hCopy = (HBITMAP)CopyImage(hBitmap, IMAGE_BITMAP, 0, 0, 0);
+    if (!hCopy) {
+        printf("[-] ERROR: CopyImage failed (0x%08X)\n", GetLastError());
+        return FALSE;
+    }
     
     BITMAPFILEHEADER bfHeader;
     BITMAPINFOHEADER biHeader;
+    ZeroMemory(&biHeader, sizeof(biHeader));
+    ZeroMemory(&bfHeader, sizeof(bfHeader));
     
     biHeader.biSize = sizeof(BITMAPINFOHEADER);
     biHeader.biWidth = bitmap.bmWidth;
@@ -55,6 +68,7 @@ BOOL SaveBitmapToFile(HBITMAP hBitmap, const char* filename) {
                               FILE_ATTRIBUTE_NORMAL, NULL);
     if (hFile == INVALID_HANDLE_VALUE) {
         printf("[-] ERROR: Could not create file (0x%08X)\n", GetLastError());
+        DeleteObject(hCopy);
         return FALSE;
     }
     
@@ -64,16 +78,36 @@ BOOL SaveBitmapToFile(HBITMAP hBitmap, const char* filename) {
     
     HDC hDC = GetDC(NULL);
     char* lpbitmap = (char*)malloc(dwBmpSize);
-    GetDIBits(hDC, hBitmap, 0, bitmap.bmHeight, lpbitmap, 
-              (BITMAPINFO*)&biHeader, DIB_RGB_COLORS);
+    if (!lpbitmap) {
+        printf("[-] ERROR: Out of memory allocating %lu bytes\n", dwBmpSize);
+        ReleaseDC(NULL, hDC);
+        CloseHandle(hFile);
+        DeleteObject(hCopy);
+        return FALSE;
+    }
+
+    int lines = GetDIBits(hDC, hCopy, 0, bitmap.bmHeight, lpbitmap, 
+                          (BITMAPINFO*)&biHeader, DIB_RGB_COLORS);
+    if (lines == 0) {
+        printf("[-] ERROR: GetDIBits failed (0x%08X)\n", GetLastError());
+        free(lpbitmap);
+        ReleaseDC(NULL, hDC);
+        CloseHandle(hFile);
+        DeleteObject(hCopy);
+        return FALSE;
+    }
     
-    WriteFile(hFile, lpbitmap, dwBmpSize, &dwWritten, NULL);
+    BOOL ok = WriteFile(hFile, lpbitmap, dwBmpSize, &dwWritten, NULL) && dwWritten == dwBmpSize;
+    if (!ok) {
+        printf("[-] ERROR: WriteFile failed (0x%08X)\n", GetLastError());
+    }
     
     free(lpbitmap);
     ReleaseDC(NULL, hDC);
     CloseHandle(hFile);
+    DeleteObject(hCopy);
     
-    return TRUE;
+    return ok;
 }
 
 // Function to demonstrate GetDC and BitBlt for full screen capture
