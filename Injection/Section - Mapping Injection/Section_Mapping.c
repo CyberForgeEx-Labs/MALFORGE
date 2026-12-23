@@ -32,6 +32,18 @@ typedef NTSTATUS(WINAPI* pNtMapViewOfSection)(
     ULONG Win32Protect
 );
 
+// NtUnmapViewOfSection is not declared in winternl.h on all SDKs. Declare a
+// file-scope typedef and resolve it once so cleanup paths can unmap views.
+typedef NTSTATUS(WINAPI* pNtUnmapViewOfSection)(HANDLE ProcessHandle, PVOID BaseAddress);
+
+static void UnmapViewLocal(PVOID base) {
+    if (!base) return;
+    HMODULE ntdll = GetModuleHandleA("ntdll.dll");
+    if (!ntdll) return;
+    pNtUnmapViewOfSection fn = (pNtUnmapViewOfSection)GetProcAddress(ntdll, "NtUnmapViewOfSection");
+    if (fn) fn(GetCurrentProcess(), base);
+}
+
 // Function prototypes
 void PrintUsage(const char* programName);
 DWORD FindProcessByName(const char* processName);
@@ -668,6 +680,7 @@ BOOL InjectDLLViaSection(DWORD targetPID, const char* dllPath) {
     HANDLE hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, targetPID);
     if (hProcess == NULL) {
         printf("[-] OpenProcess failed (Error: %lu)\n", GetLastError());
+        UnmapViewLocal(pLocalView);
         CloseHandle(hSection);
         return FALSE;
     }
@@ -681,16 +694,18 @@ BOOL InjectDLLViaSection(DWORD targetPID, const char* dllPath) {
                                 NULL, &remoteViewSize, 1, 0, PAGE_EXECUTE_READWRITE);
     if (!NT_SUCCESS(status)) {
         printf("[-] Failed to map section remotely (Status: 0x%08X)\n", status);
+        UnmapViewLocal(pLocalView);
         CloseHandle(hProcess);
         CloseHandle(hSection);
         return FALSE;
     }
 
     printf("[+] Section mapped into target process (Address: 0x%p)\n", pRemoteView);
-    printf("[+] Injection completed successfully!\n");
-    printf("[i] Note: DLL entry point must be called manually for full injection\n");
+    printf("[i] Raw DLL bytes were mapped, not loaded. Imports/relocations are unresolved.\n");
+    printf("[i] A loader must be executed in the target to run the DLL entry point.\n");
 
-    // Cleanup
+    // Cleanup: unmap local view (section is shared, so unmap our side too).
+    UnmapViewLocal(pLocalView);
     CloseHandle(hProcess);
     CloseHandle(hSection);
 
