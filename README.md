@@ -1,296 +1,203 @@
-<div align="center">
+# MALFORGE
 
-<p align="center">
-    <img height="500" alt="MALFORGE" src="https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/logomf.png">
-</p>
-
-### Windows API Arsenal for Security Research & Malware Analysis
+**Windows API Arsenal for Security Research & Malware Analysis**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)](https://www.microsoft.com/windows)
-[![Category](https://img.shields.io/badge/Category-Offensive%20%26%20Defensive-8B5CF6)](https://github.com/CyberForgeEx-Labs/MALFORGE)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-00C853)](https://github.com/CyberForgeEx-Labs/MALFORGE)
 [![Language](https://img.shields.io/badge/Language-C-00599C?logo=c)](https://en.wikipedia.org/wiki/C_(programming_language))
 
-*A comprehensive collection of Windows API implementations structured by malware analysis taxonomy for security professionals, researchers and curious learners.*
+## What this is
 
-</div>
+MALFORGE is a collection of **57 standalone C console programs**, each one a
+small, compilable demonstration of a Windows API that malware commonly uses.
+The samples are grouped into six categories taken from the malware-analysis
+taxonomy used by [MALAPI.io](https://malapi.io/) and
+[MITRE ATT&CK](https://attack.mitre.org/):
 
----
+- Anti-Debugging (12 samples)
+- Enumeration (12 samples)
+- Evasion (8 samples)
+- Injection (12 samples)
+- Ransomware (6 samples)
+- Spying (7 samples)
 
-## 📋 Table of Contents
+Every `.c` file has its own `main()`, so the build produces 57 separate
+executables rather than one library. Each sample does one focused thing,
+prints what it observed, and exits; nothing is a complete tool or a deployable
+payload.
 
-- [Overview](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-overview)
-- [Project Architecture](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#%EF%B8%8F-project-architecture)
-- [Getting Started](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-getting-started)
-- [How to Build & Run the 57 Samples](RUNNING.md)
-- [Documentation](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-documentation)
-- [Security Considerations](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-security-considerations)
-- [Contributing](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-contributing)
-- [Resources](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-resources)
-- [Acknowledgments](https://github.com/CyberForgeEx-Labs/MALFORGE/blob/main/README.md#-acknowledgments)
+## The problem it solves
 
----
+When you read a malware analysis report or a MALAPI entry, you get a list of
+API names ("the sample calls `VirtualAllocEx`, `WriteProcessMemory`,
+`CreateRemoteThread`"). Translating that list into working C that compiles,
+runs, and shows the expected behaviour is still manual work: you have to know
+the headers, the link libraries, the calling conventions, and which calls need
+elevation.
 
-## 🔍 Overview
+MALFORGE closes that gap. It gives you, for each technique:
 
-**MALFORGE** is a meticulously structured repository of Windows API implementations, organized according to industry-standard malware analysis taxonomy. This project serves as a comprehensive reference implementation for security researchers, malware analysts, red team operators, and defensive security engineers.
+- a minimal working C implementation of the API call pattern,
+- the documentation for the APIs involved (per-category `README.md`, plus a
+  consolidated API index in [`Index/README.md`](Index/README.md)),
+- a build system and CI that prove all 57 samples compile on Windows.
 
-### What is MALFORGE?
+It is useful for:
 
-MALFORGE provides:
-- **Compilable C implementations**: Standalone console samples that build with MSVC or MinGW-w64 (see `CMakeLists.txt`).
-- **Taxonomic Organization**: Structured by MITRE ATT&CK and MALAPI.io categorizations.
-- **Dual-Purpose Design**: Supports both offensive security research and defensive mechanism development.
-- **Educational Foundation**: Deep-dive technical documentation for learning Windows internals and security concepts.
+- **Malware analysts and reverse engineers** who want to reproduce a behaviour
+  from a report in a lab to see what it looks like at runtime.
+- **Detection engineers** who want a known-good sample of an API pattern to
+  test logging, EDR rules, or Sysmon configuration against.
+- **Students** learning Windows internals and security APIs from code they can
+  read end to end.
 
-### Project Philosophy
+## Requirements
 
-This repository is built on three core principles:
-1. **Transparency**: Open-source implementations that demystify complex security techniques.
-2. **Education**: Comprehensive documentation to facilitate learning and understanding.
-3. **Responsibility**: Clear ethical guidelines and responsible disclosure practices.
+- Windows 10 (1809+) or Windows 11
+- One C toolchain:
+  - Visual Studio 2019/2022 ("Desktop development with C++"), or
+  - MinGW-w64 (MSYS2 or WinLibs)
+- CMake 3.16 or newer (only if you use the CMake build)
+- Administrator privileges for some samples (noted in their documentation)
 
----
+## Build
 
-## 🏗️ Project Architecture
+### All 57 samples with CMake (recommended)
 
-```mermaid
-flowchart TB
-    A["<b>MALFORGE</b><br/>Windows API Arsenal"] --> B["<b>Anti-Debugging</b><br/>Detection Evasion"]
-    A --> C["<b>Enumeration</b><br/>System Reconnaissance"]
-    A --> D["<b>Evasion</b><br/>Defense Bypass"]
-    A --> E["<b>Injection</b><br/>Code Execution"]
-    A --> F["<b>Ransomware</b><br/>Cryptographic Operations"]
-    A --> G["<b>Spying</b><br/>Surveillance Techniques"]
-    
-    B --> B1["Direct Debugger Detection<br/>Behavioral Anti-Debug</br>Timing-Based Detection</br>More..."]
-    C --> C1["File-System Enumeration<br/>Locale-Time Enumeration<br/>Module-Driver Enumeration</br>More..."]
-    D --> D1["Time-Based Evasion<br/>Environment Manipulation<br/>UI-Based Evasion</br>More..."]
-    E --> E1["APC Injection<br/>Memory Manipulation<br/>Specialized Techniques</br>More..."]
-    F --> F1["Hashing Operations<br/>Key Generation<br/>DPAPI Operations</br>More..."]
-    G --> G1["Clipboard Surveillance<br/>Keylogging<br/>Screen Capture</br>More..."]
-    
-    style A fill:#000000,color:#00ff00,stroke:#00ff00,stroke-width:3px
-    style B fill:#1a0000,color:#ff5555,stroke:#ff5555,stroke-width:2px
-    style C fill:#001a1a,color:#55ffff,stroke:#55ffff,stroke-width:2px
-    style D fill:#1a1a00,color:#ffff55,stroke:#ffff55,stroke-width:2px
-    style E fill:#1a001a,color:#ff55ff,stroke:#ff55ff,stroke-width:2px
-    style F fill:#001a00,color:#55ff55,stroke:#55ff55,stroke-width:2px
-    style G fill:#00001a,color:#5555ff,stroke:#5555ff,stroke-width:2px
-    
-    style B1 fill:#0d0000,color:#ff8888,stroke:#ff5555
-    style C1 fill:#000d0d,color:#88ffff,stroke:#55ffff
-    style D1 fill:#0d0d00,color:#ffff88,stroke:#ffff55
-    style E1 fill:#0d000d,color:#ff88ff,stroke:#ff55ff
-    style F1 fill:#000d00,color:#88ff88,stroke:#55ff55
-    style G1 fill:#00000d,color:#8888ff,stroke:#5555ff
-```
+With Visual Studio:
 
-### Prerequisites
-
-- **Operating System**: Windows 10 (1809+) or Windows 11
-- **Development Tools**: Visual Studio 2019/2022 or MinGW-w64 GCC
-- **Permissions**: Administrator privileges for certain demonstrations
-- **Knowledge**: Basic understanding of C programming and Windows API concepts
-- **Environment**: Isolated virtual machine or test environment recommended.
-
----
-
-## 🚀 Getting Started
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/CyberForgeEx-Labs/MALFORGE.git
-cd MALFORGE
-```
-
-### Quick Start
-
-Each sample is a standalone console program with its own `main()`. You can build
-the whole tree with CMake, or compile a single file by hand.
-
-#### Option 1: CMake (recommended)
-
-```bash
-cmake -S . -B build -A x64          # Visual Studio generator
+```powershell
+cmake -S . -B build -A x64
 cmake --build build --config Release --parallel
-# Binaries are written to build/bin
+# Output: build\bin\Release\*.exe
 ```
 
-Or with MinGW-w64:
+With MinGW-w64:
 
-```bash
+```powershell
 cmake -S . -B build -G "MinGW Makefiles"
 cmake --build build --parallel
+# Output: build\bin\*.exe
 ```
 
-#### Option 2: Single file (MinGW or MSVC)
+Verify the count:
 
-```bash
-# Example: build one sample
+```powershell
+(Get-ChildItem build\bin -Recurse -Filter *.exe).Count   # 57
+```
+
+Legacy MinGW.org (GCC 6.3) is supported automatically: `CMakeLists.txt`
+force-includes `compat/mingw_compat.h`, which supplies headers and declarations
+that the old w32api is missing. `compat/winternl.h` and `compat/icmpapi.h` are
+part of the same compatibility layer.
+
+### A single sample without CMake
+
+```powershell
 gcc "Enumeration/Process Enumeration/ProcessEnumeration.c" -o ProcessEnumeration.exe -lpsapi -lkernel32
-
-# Run only in an isolated environment
-.\ProcessEnumeration.exe
 ```
 
-See the per-module README for the APIs each sample demonstrates and its system
-libraries.
+The full list of system libraries linked by CMake is in `CMakeLists.txt`; the
+per-module READMEs name the libraries each sample needs.
 
-### Run and test all 57 samples
+### CI
 
-**[RUNNING.md](RUNNING.md) is the step-by-step guide**: what each `.exe` does,
-what to press or pass, and which files it creates. It also covers the automatic
-smoke test for the 31 non-interactive samples:
+`.github/workflows/build.yml` builds every push and pull request on
+`windows-latest` with MSVC and fails if the build does not produce exactly 57
+executables in `build/bin`.
+
+## Run and test
+
+The samples are demonstrations, not toys: run them only inside a disposable
+Windows VM (VMware, VirtualBox, Hyper-V) with a snapshot taken first.
+
+- **[RUNNING.md](RUNNING.md)** lists all 57 programs: what each one does, what
+  to type or press, and which files it creates.
+- `scripts/smoke-test.ps1` runs the **31 non-interactive** samples, gives each
+  30 seconds, and prints a PASS/TIMEOUT/CRASH table. Logs go to
+  `%TEMP%\malforge_smoke_<id>\logs\`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\smoke-test.ps1
+# or point at a build folder explicitly:
+powershell -ExecutionPolicy Bypass -File scripts\smoke-test.ps1 -BuildDir build\bin\Release
 ```
 
-### Repository Structure
+The other 26 samples wait for a key press, show a menu, or install a hotkey or
+hook; run those by hand following RUNNING.md.
 
-```
-MALFORGE/
-├── Anti-Debugging/          # Debugger detection implementations
-├── Enumeration/             # System reconnaissance techniques
-├── Evasion/                 # Defense bypass techniques
-├── Injection/               # Code injection methods
-├── Ransomware/              # Cryptographic operations
-├── Spying/                  # Surveillance techniques
-└── README.md               # This file
-```
+## What is in each category
 
----
+| Category | Samples | What the samples demonstrate |
+|---|---|---|
+| [Anti-Debugging](Anti-Debugging/README.md) | 12 | Debugger detection through PEB flags (`IsDebuggerPresent`, `NtQueryInformationProcess`), `OutputDebugStringA`, `Sleep` timing, window and process scans for analysis tools, CPU-topology and hostname heuristics, clipboard-format checks, timing checks, and a read-only `SeShutdownPrivilege` probe. |
+| [Enumeration](Enumeration/README.md) | 12 | File system, registry, process, thread, module, driver, network resource, user account, window, locale/time, resource, and system information enumeration. |
+| [Evasion](Evasion/README.md) | 8 | DPAPI data protection, dynamic code loading, process-scoped environment manipulation, file timestamp and mapping manipulation, suspended process creation with remote `LoadLibrary`, time-based sandbox detection, token privilege handling, and UI-based evasion with global hotkeys. |
+| [Injection](Injection/README.md) | 12 | APC injection, classic DLL injection, DLL loading and module management, heap manipulation, memory copy and memory manipulation (including `VirtualAllocEx`, `VirtualProtectEx`, `VirtualAlloc2`), handle duplication, process manipulation (hollowing building blocks), section mapping, specialized techniques, synchronization, and token manipulation. |
+| [Ransomware](Ransomware/README.md) | 6 | Cryptographic building blocks only: CryptoAPI context management, DPAPI, Base64/hex encoding, high-level file encryption (EFS), hashing (MD5/SHA-1/SHA-256), and key generation/derivation. |
+| [Spying](Spying/README.md) | 7 | Clipboard surveillance, raw input device registration, keystroke capture APIs, window message interception, screen capture, window/focus tracking, and low-level keyboard/mouse hooks. |
 
-## 📚 Documentation
+`Index/README.md` contains the full API index with a one-line explanation for
+each API, and the deck
+`Index/MALFORGE_Windows_API_Arsenal_for_Security_Research_&_Malware_Analysis (1).pptx`
+is the companion presentation.
 
-### Module Documentation
+## Design notes
 
-Each category contains comprehensive documentation:
+- **Each sample owns its process.** Injection and process samples start a
+  suspended `notepad.exe` that they create themselves and terminate before
+  exit. No sample targets a process you did not start.
+- **No destructive operations.** The shutdown sample checks for
+  `SeShutdownPrivilege` instead of calling `ExitWindowsEx`; the token
+  escalation sample enables nothing; the file encryption sample works on one
+  temporary file it creates.
+- **No files shipped as payloads.** `Dynamic_Code_Loading.c` looks for an
+  embedded `RT_RCDATA` resource with ID 101; the repository intentionally does
+  not ship one, so the sample reports "not found" until you add your own (the
+  steps are in RUNNING.md, section 7).
+- **Portable C11.** Builds with MSVC (`/W3`) and MinGW-w64 (`-Wall`), on one
+  codebase without per-compiler source forks.
 
-- **README.md** - Category overview and technique taxonomy.
+## References
 
-### Code Documentation
+- [MALAPI.io](https://malapi.io/) - Windows API reference organized by malware behaviour.
+- [MITRE ATT&CK](https://attack.mitre.org/) - adversarial tactics and techniques.
+- [Microsoft Windows API documentation](https://learn.microsoft.com/en-us/windows/win32/api/)
+- [Windows Internals, Part 1](https://www.microsoftpressstore.com/store/windows-internals-part-1-9780735684188) (Russinovich, Solomon, Ionescu)
+- [LOLBAS](https://lolbas-project.github.io/) - Living Off The Land Binaries and Scripts.
 
-All implementations include:
-- Inline comments explaining API usage.
-- Function-level documentation blocks.
-- Compilation instructions.
-- Expected output examples.
+## Errors and changes
 
-### External Resources
+See [CHANGELOG.md](CHANGELOG.md) for the build system, CI, and correctness
+fixes applied to the samples.
 
-- **[MALAPI.io](https://malapi.io/)** - Windows API reference for malware analysis.
-- **[MITRE ATT&CK](https://attack.mitre.org/)** - Adversarial tactics and techniques.
-- **[Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/api/)** - Official Windows API documentation.
-- **[Windows Internals](https://www.microsoftpressstore.com/store/windows-internals-part-1-9780735684188)** - Deep dive into Windows architecture.
+## Contributing
 
----
+1. Fork the repository and create a feature branch.
+2. Keep each sample standalone, with its own `main()`, and matching the C11 /
+   MSVC+MinGW constraints above.
+3. Document the APIs in the category README and `Index/README.md`.
+4. Update RUNNING.md if the sample needs input or creates files.
+5. Make sure the CMake build still produces 57 executables (58 if you added a
+   sample, and update the CI check and this README to match).
+6. Open a pull request describing the change.
 
-## 🔐 Security Considerations
+## Legal and safety
 
-### Testing Environment
+These samples demonstrate APIs that are also used by malware. Use them only on
+systems you own or are explicitly authorized to test, in an isolated lab
+environment. Users are responsible for complying with applicable law and for
+obtaining authorization before running any sample.
 
-**⚠️ Never execute these techniques on live production systems**
+**The code samples are provided "AS IS", without warranty of any kind.** The
+authors and contributors are not responsible for any misuse, damage, or legal
+consequences resulting from the use of these code samples.
 
-Recommended testing environments:
-- **Virtual Machines**: VMware Workstation, VirtualBox, Hyper-V
+## License
 
-## 🤝 Contributing
+MIT. See [LICENSE](LICENSE).
 
-All contributions are welcome from the security research community!
+## Contact
 
-### Contribution Guidelines
-
-1. **Fork the repository** and create a feature branch.
-2. **Follow coding standards**: Clean C code, consistent naming conventions.
-3. **Document thoroughly**: Inline comments, README updates, API references.
-4. **Test extensively**: Verify functionality on multiple Windows versions.
-5. **Submit pull request** with detailed description of changes.
-
-### What to Contribute
-
-- New technique implementations
-- Improved detection methods
-- Documentation enhancements
-- Bug fixes and code optimization
-- Additional test cases
-
-### Code of Conduct
-
-- Ethical use of techniques.
-- Respectful collaboration.
-- Educational focus.
-
----
-
-### Legal Compliance
-
-Users must:
-- Obtain explicit authorization before testing on systems.
-- Comply with all local, state, and federal laws.
-- Follow responsible disclosure practices.
-- Implement proper security controls in test environments.
-- Not use techniques against unauthorized targets.
-
-### Disclaimer
-
-**THE CODE SAMPLES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.** The authors and contributors are not responsible for any misuse, damage, or legal consequences resulting from the use of these code samples. These code samples are intended solely for educational purposes and authorized security research.
-
----
-
-## 📖 Resources
-
-### Primary References
-
-| Resource | Description | Link |
-|----------|-------------|------|
-| **MALAPI.io** | Comprehensive Windows API reference for malware analysis | [malapi.io](https://malapi.io/) |
-| **MITRE ATT&CK** | Adversarial tactics and techniques knowledge base | [attack.mitre.org](https://attack.mitre.org/) |
-| **Microsoft Docs** | Official Windows API documentation | [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/api/) |
-| **Windows Internals** | Deep technical reference for Windows architecture | [Microsoft Press](https://www.microsoftpressstore.com/store/windows-internals-part-1-9780735684188) |
-
-### Additional Learning
-
-- **[LOLBins](https://lolbas-project.github.io/)** - Living Off The Land Binaries and Scripts
-- **[Awesome Windows Exploitation](https://github.com/ByteHackr/WindowsExploitation)** - Curated list of Windows security resources
-- **[Pentester Academy](https://www.pentesteracademy.com/)** - Offensive security training
-- **[SANS Reading Room](https://www.sans.org/white-papers/)** - Security research papers
-
----
-
-## 🙏 Acknowledgments
-
-This project stands on the shoulders of giants. Special thanks to:
-
-- **[MALAPI.io](https://malapi.io/)** - For comprehensive API categorization and malware analysis framework.
-- **Microsoft Documentation** - For extensive Windows API documentation.
-- **MITRE Corporation** - For the ATT&CK framework and threat intelligence taxonomy.
-
-### Inspiration
-
-This project was inspired by the need for a centralized, well-documented reference implementation of security-relevant Windows APIs for both offensive and defensive security research.
-
----
-
-<div align="center">
-
-## ⚡ Stay Ethical. Stay Legal. Stay Secure.
-
-**For questions, discussions, or responsible disclosure:**  
-Open an issue or contact [me](mailto:vasandilaksan@gmail.com) through mail.
-
-[![GitHub Stars](https://img.shields.io/github/stars/CyberForgeEx-Labs/MALFORGE?style=social)](https://github.com/CyberForgeEx-Labs/MALFORGE/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/CyberForgeEx-Labs/MALFORGE?style=social)](https://github.com/CyberForgeEx-Labs/MALFORGE/network/members)
-[![GitHub Watchers](https://img.shields.io/github/watchers/CyberForgeEx-Labs/MALFORGE?style=social)](https://github.com/CyberForgeEx-Labs/MALFORGE/watchers)
-
----
-
-**© 2026 MALFORGE | Licensed under MIT**
-
-*Built with ❤️ for the security research community*
-
-</div>
+Open an issue for questions, discussions, or responsible disclosure, or email
+[vasandilaksan@gmail.com](mailto:vasandilaksan@gmail.com).
