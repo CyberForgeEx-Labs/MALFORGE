@@ -274,6 +274,7 @@ so the repository stays clean.
 | Hotkey sample seems stuck | It waits for its stop key: **Ctrl+Alt+E** (UI_Based), **Ctrl+Alt+S** (Window_Hooking), **3** (Clipboard menu), **7** (Screen menu), or **Ctrl+C** |
 | Antivirus / SmartScreen blocks an `.exe` | Expected: the samples are named like malware APIs. Use a lab VM and allow locally; the CI machine only builds them |
 | Only 56 `.exe` files after building? | Build failed for one target — read the last error. `scripts/smoke-test.ps1` prints which `.exe` are missing |
+| Using legacy MinGW.org (GCC 6.3 from `C:\MinGW`)? | Supported automatically: `CMakeLists.txt` force-includes `compat/mingw_compat.h`, which fills in the missing headers/declarations (no manual flags needed) |
 | I need a single program quickly | `gcc "path\to\sample.c" -o sample.exe -lpsapi -lkernel32` (add other `-l` libs as listed in `CMakeLists.txt`), or just use the CMake target: `cmake --build build --target malforge_1_OutputDebugStringA` |
 
 ---

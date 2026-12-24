@@ -1,11 +1,9 @@
 #include <windows.h>
 #include <stdio.h>
 #include <time.h>
-#include <dwmapi.h>
 
 #pragma comment(lib, "gdi32.lib")
 #pragma comment(lib, "user32.lib")
-#pragma comment(lib, "dwmapi.lib")
 
 // Define PrintWindow flags if not available in older SDK
 #ifndef PW_CLIENTONLY

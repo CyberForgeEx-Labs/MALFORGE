@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 BOOL DetectVMByCPUCores() {
     SYSTEM_INFO sysInfo;

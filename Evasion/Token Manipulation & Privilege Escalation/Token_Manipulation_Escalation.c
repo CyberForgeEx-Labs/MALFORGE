@@ -350,7 +350,7 @@ int _tmain(int argc, _TCHAR* argv[])
 
     _tprintf(TEXT("\n[FINISHED] Demonstration Complete.\n"));
     _tprintf(TEXT("\nPress Enter to exit..."));
-    _gettchar();
+    getchar();
     
     return 0;
 }

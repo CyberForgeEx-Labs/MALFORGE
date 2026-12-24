@@ -19,6 +19,16 @@ else()
     add_compile_options(-Wall -Wno-unknown-pragmas)
 endif()
 
+if(MINGW)
+    # Legacy MinGW.org (GCC 6.3 from C:/MinGW) ships an older w32api without
+    # <winternl.h> or several post-XP declarations/imports. The compatibility
+    # header is a no-op on MinGW-w64/MSVC. __USE_MINGW_ANSI_STDIO makes the
+    # C runtime's printf understand standard %llu/%zu length modifiers.
+    add_compile_definitions(__USE_MINGW_ANSI_STDIO=1)
+    add_compile_options(-include "${CMAKE_CURRENT_SOURCE_DIR}/compat/mingw_compat.h")
+    include_directories(BEFORE "${CMAKE_CURRENT_SOURCE_DIR}/compat")
+endif()
+
 # Common system libraries used across the samples. Linking a library that a
 # particular sample does not reference is harmless on Windows linkers.
 set(MALFORGE_LIBS
